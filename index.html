@@ -1,0 +1,3446 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DRBSEC | Adrian Rubio B. - Hacking Ético y Seguridad Ofensiva</title>
+<meta name="description" content="Adrian Rubio B. (DRBSEC): Líder Técnico de Hacking Ético para LATAM. Pentesting, gestión de vulnerabilidades, ingeniería social, Red Team y hacking con IA.">
+<meta name="theme-color" content="#07090a">
+<meta property="og:title" content="DRBSEC | Adrian Rubio B.">
+<meta property="og:description" content="Adrian Rubio B. (DRBSEC): Líder Técnico de Hacking Ético para LATAM. Pentesting, gestión de vulnerabilidades, ingeniería social, Red Team y hacking con IA.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.drbsec.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='4' width='19' height='16' rx='3' fill='%2307090a'/%3E%3Cpath d='M7 10l3.5 2.5L7 15'/%3E%3Cpath d='M13 15.5h4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;background:#07090a}
+a{text-decoration:none}
+.navlink{color:#9ca3af}
+.navlink:hover{color:#34d399}
+.rawbtn{all:unset;box-sizing:border-box;cursor:pointer;display:block}
+.rawbtn:focus-visible{outline:2px solid #34d399;outline-offset:2px}
+.ph-title:hover{color:#ffffff!important}
+.ph-dot{transition:background .25s ease,border-color .25s ease,color .25s ease,transform .15s ease}
+.ph-dot:hover{transform:scale(1.12)}
+@keyframes phin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes phdraw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes phdrawx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes phpulse{0%{box-shadow:0 0 0 0 var(--pc)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes skx{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes skxr{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+@keyframes sky{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+@keyframes skyr{from{transform:translateY(100%)}to{transform:translateY(-100%)}}
+@keyframes skd{from{transform:translate(-100%,-100%)}to{transform:translate(100%,100%)}}
+.skill-box{position:relative;overflow:hidden;transition:border-color .25s ease,box-shadow .25s ease,background-color .25s ease}
+.skill-box>*{position:relative;z-index:1}
+.skill-box::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--cyc) 34%,transparent),transparent);transform:translateX(-100%)}
+.skill-box:hover{border-color:var(--cyc)!important;box-shadow:0 0 0 1px var(--cyc),0 12px 32px -14px var(--cyc);background-color:color-mix(in srgb,var(--cyc) 6%,#0a0e0f)!important}
+.skill-box:hover::before{opacity:1;animation:skx 1.7s ease-in-out infinite}
+.skill-box:nth-child(2):hover::before{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--cyc) 34%,transparent),transparent);animation:sky 1.9s ease-in-out infinite;transform:translateY(-100%)}
+.skill-box:nth-child(3):hover::before{background:linear-gradient(270deg,transparent,color-mix(in srgb,var(--cyc) 34%,transparent),transparent);animation:skxr 1.5s ease-in-out infinite;transform:translateX(100%)}
+.skill-box:nth-child(4):hover::before{background:linear-gradient(0deg,transparent,color-mix(in srgb,var(--cyc) 34%,transparent),transparent);animation:skyr 2.1s ease-in-out infinite;transform:translateY(100%)}
+.skill-box:nth-child(5):hover::before{background:linear-gradient(135deg,transparent,color-mix(in srgb,var(--cyc) 34%,transparent),transparent);animation:skd 1.8s ease-in-out infinite;transform:translate(-100%,-100%)}
+@keyframes pinbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes pinring{0%{transform:scale(.5);opacity:.7}100%{transform:scale(2.1);opacity:0}}
+.map-pin{position:relative;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;animation:pinbounce 1.6s ease-in-out infinite}
+.map-pin:hover{animation-play-state:paused;background:color-mix(in srgb,var(--cyc) 16%,transparent)}
+.map-pin-ring{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:1.5px solid var(--cyc);animation:pinring 1.8s ease-out infinite;pointer-events:none}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes orbfloat{0%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-40px) scale(1.08)}100%{transform:translate(0,0) scale(1)}}
+@keyframes winfloat{0%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-12px) rotate(0.4deg)}100%{transform:translateY(0) rotate(0deg)}}
+@keyframes winfloat2{0%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(10px) rotate(-0.6deg)}100%{transform:translateY(0) rotate(0deg)}}
+@keyframes gridpan{to{background-position:38px 38px}}
+@keyframes matrixfall{0%{top:-45%}100%{top:145%}}
+@keyframes pingfade{0%{transform:scale(1);opacity:.75}100%{transform:scale(9);opacity:0}}
+@keyframes glitchmain{0.0%{transform:translateX(8px) scaleX(1);clip-path:polygon(0 0,100% 0,100% 50%,0 50%,0 62%,100% 62%,100% 100%,0 100%)}7.14%{transform:translateX(-5px) scaleX(1);clip-path:polygon(0 0,100% 0,100% 34%,0 34%,0 52%,100% 52%,100% 100%,0 100%)}14.29%{transform:translateX(-3px) scaleX(0.94);clip-path:polygon(0 0,100% 0,100% 62%,0 62%,0 75%,100% 75%,100% 100%,0 100%)}21.43%{transform:translateX(-3px) scaleX(0.94);clip-path:polygon(0 0,100% 0,100% 56%,0 56%,0 67%,100% 67%,100% 100%,0 100%)}28.57%{transform:none;clip-path:inset(0 0 0 0)}35.71%{transform:translateX(-4px) scaleX(1);clip-path:polygon(0 0,100% 0,100% 33%,0 33%,0 52%,100% 52%,100% 100%,0 100%)}42.86%{transform:translateX(3px) scaleX(1.08);clip-path:polygon(0 0,100% 0,100% 66%,0 66%,0 85%,100% 85%,100% 100%,0 100%)}50.0%{transform:translateX(-5px) scaleX(0.94);clip-path:polygon(0 0,100% 0,100% 32%,0 32%,0 50%,100% 50%,100% 100%,0 100%)}57.14%{transform:translateX(-7px) scaleX(1.18);clip-path:polygon(0 0,100% 0,100% 39%,0 39%,0 57%,100% 57%,100% 100%,0 100%)}64.29%{transform:none;clip-path:inset(0 0 0 0)}71.43%{transform:translateX(-3px) scaleX(1.08);clip-path:polygon(0 0,100% 0,100% 65%,0 65%,0 85%,100% 85%,100% 100%,0 100%)}78.57%{transform:translateX(-7px) scaleX(1);clip-path:polygon(0 0,100% 0,100% 53%,0 53%,0 64%,100% 64%,100% 100%,0 100%)}85.71%{transform:none;clip-path:inset(0 0 0 0)}92.86%{transform:translateX(8px) scaleX(0.94);clip-path:polygon(0 0,100% 0,100% 69%,0 69%,0 82%,100% 82%,100% 100%,0 100%)}}
+@keyframes glitchslice1{0.0%{clip-path:inset(40% 0 49% 0);transform:translateX(9px) scaleX(1.25)}5.56%{clip-path:inset(31% 0 63% 0);transform:translateX(-5px) scaleX(1.25)}11.11%{clip-path:inset(67% 0 22% 0);transform:translateX(15px) scaleX(1.4)}16.67%{clip-path:inset(0 0 100% 0);transform:none}22.22%{clip-path:inset(36% 0 59% 0);transform:translateX(-12px) scaleX(1.4)}27.78%{clip-path:inset(21% 0 70% 0);transform:translateX(-11px) scaleX(1.4)}33.33%{clip-path:inset(5% 0 90% 0);transform:translateX(9px) scaleX(1.25)}38.89%{clip-path:inset(76% 0 13% 0);transform:translateX(5px) scaleX(0.9)}44.44%{clip-path:inset(0 0 100% 0);transform:none}50.0%{clip-path:inset(34% 0 55% 0);transform:translateX(-4px) scaleX(1.25)}55.56%{clip-path:inset(82% 0 7% 0);transform:translateX(15px) scaleX(1.4)}61.11%{clip-path:inset(85% 0 6% 0);transform:translateX(-11px) scaleX(1.25)}66.67%{clip-path:inset(21% 0 74% 0);transform:translateX(4px) scaleX(1.12)}72.22%{clip-path:inset(0 0 100% 0);transform:none}77.78%{clip-path:inset(36% 0 58% 0);transform:translateX(-10px) scaleX(1.4)}83.33%{clip-path:inset(63% 0 32% 0);transform:translateX(-11px) scaleX(1.4)}88.89%{clip-path:inset(70% 0 22% 0);transform:translateX(-10px) scaleX(1.25)}94.44%{clip-path:inset(53% 0 38% 0);transform:translateX(7px) scaleX(1.12)}}
+@keyframes glitchslice2{0.0%{clip-path:inset(10% 0 85% 0);transform:translateX(-11px) scaleX(1.12)}6.25%{clip-path:inset(1% 0 89% 0);transform:translateX(-12px) scaleX(1.25)}12.5%{clip-path:inset(0 0 100% 0);transform:none}18.75%{clip-path:inset(0% 0 95% 0);transform:translateX(15px) scaleX(1.25)}25.0%{clip-path:inset(16% 0 81% 0);transform:translateX(16px) scaleX(1.4)}31.25%{clip-path:inset(51% 0 40% 0);transform:translateX(-19px) scaleX(1.4)}37.5%{clip-path:inset(7% 0 87% 0);transform:translateX(-10px) scaleX(1.4)}43.75%{clip-path:inset(0 0 100% 0);transform:none}50.0%{clip-path:inset(20% 0 76% 0);transform:translateX(5px) scaleX(0.9)}56.25%{clip-path:inset(0% 0 95% 0);transform:translateX(-15px) scaleX(0.9)}62.5%{clip-path:inset(9% 0 85% 0);transform:translateX(8px) scaleX(1.25)}68.75%{clip-path:inset(0 0 100% 0);transform:none}75.0%{clip-path:inset(44% 0 48% 0);transform:translateX(7px) scaleX(0.9)}81.25%{clip-path:inset(62% 0 28% 0);transform:translateX(19px) scaleX(1.25)}87.5%{clip-path:inset(10% 0 85% 0);transform:translateX(-14px) scaleX(1.25)}93.75%{clip-path:inset(61% 0 34% 0);transform:translateX(-10px) scaleX(1.25)}}
+.glitch-letter{position:relative;display:inline-block;white-space:pre;}
+.glitch-letter:hover{z-index:2;}
+.glitch-word{cursor:default;}
+.glitch-word::before,.glitch-word::after{white-space:pre;}
+.glitch-letter .gl-in{display:inline-block;white-space:pre;}
+.glitch-letter:hover .gl-in{animation:glitchmain .46s steps(1,end) infinite;}
+.glitch-letter:hover::before,.glitch-letter:hover::after{content:attr(data-ch);position:absolute;top:0;left:0;pointer-events:none;}
+.glitch-letter:hover::before{color:#fff;animation:glitchslice1 .42s steps(1,end) infinite;}
+.glitch-letter:hover::after{color:var(--ac);animation:glitchslice2 .38s steps(1,end) infinite;}
+@keyframes sonarsweep{to{transform:rotate(360deg)}}
+@keyframes scanmove{0%{top:-170px}100%{top:100%}}
+.scanbeam{position:absolute;left:0;right:0;height:150px;background:linear-gradient(to bottom,transparent,var(--beam),transparent);animation:scanmove 7s linear infinite;pointer-events:none;}
+.sonar{position:absolute;right:4%;top:50%;width:620px;height:620px;margin-top:-310px;border-radius:50%;border:1px solid var(--ring);background:repeating-radial-gradient(circle,transparent 0,transparent 68px,var(--ring) 69px,transparent 70px);pointer-events:none;}
+.sonar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,var(--sweep) 70deg,transparent 71deg);animation:sonarsweep 5s linear infinite;}
+.sonar::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--ring);box-shadow:0 0 0 0 transparent;}
+.langbtn{background:none;border:none;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer;padding:4px 7px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+img,svg{max-width:100%}
+.modal-card,.modal-in{box-sizing:border-box}
+.modal-card{display:flex;flex-direction:column}
+.modal-in{flex:1 1 auto;min-height:0;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+@media (max-width:1100px){
+  .mx-extra{display:none}
+  .sonar{width:480px;height:480px;margin-top:-240px;right:-60px}
+}
+@media (max-width:1000px){
+  .skills-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .certs-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .hero-grid{grid-template-columns:minmax(0,1fr)!important;gap:72px!important}
+  .hero-sec{padding-bottom:80px!important}
+  .hero-p{max-width:640px!important}
+  .sec-pad{padding-top:72px!important;padding-bottom:72px!important}
+}
+@media (max-width:760px){
+  .nav-bar{padding:18px 20px 10px!important}
+  .navlinks{display:flex!important;order:3;flex:1 0 100%;gap:20px!important;font-size:13px!important;overflow-x:auto;white-space:nowrap;padding:6px 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .navlinks::-webkit-scrollbar{display:none}
+  .certs-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  .services-grid{grid-template-columns:repeat(1,minmax(0,1fr))!important}
+  .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .mini-win{display:none!important}
+  .hero-sec{padding:28px 20px 64px!important}
+  .hero-h1{font-size:clamp(30px,9vw,40px)!important}
+  .hero-p{font-size:17px!important}
+  .hero-grid{gap:40px!important}
+  .sec-pad{padding-left:20px!important;padding-right:20px!important;padding-top:56px!important;padding-bottom:56px!important}
+  .sec-pad h2{font-size:26px!important}
+  .pres-p{text-align:left!important;font-size:15.5px!important;margin-bottom:32px!important}
+  .contact-row{gap:12px!important}
+  .contact-row a{flex:1 1 calc(50% - 6px);justify-content:center}
+  .foot-bar{padding:24px 20px!important;justify-content:center!important;text-align:center}
+  .sonar{display:none}
+  .modal-ov{padding:10px!important}
+}
+@media (max-width:480px){
+  .skills-grid{grid-template-columns:repeat(1,minmax(0,1fr))!important}
+  .contact-row a{flex:1 1 100%}
+  .modal-in{padding:22px 18px!important}
+  .modal-card{border-radius:12px!important}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .modal-card,.modal-in{max-height:calc(100vh - 20px)!important}
+}
+@supports (height:100dvh){
+  .modal-card,.modal-in{max-height:calc(100dvh - 24px)!important}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body oncontextmenu="return false;">
+<div id="root"></div>
+<noscript><p style="font-family:sans-serif;color:#e5e7eb;padding:24px">Este sitio requiere JavaScript habilitado.</p></noscript>
+<template id="tpl"><div style="width:100%;min-height:100vh;background:#07090a;color:#e5e7eb;font-family:'Inter',system-ui,sans-serif;position:relative;overflow:hidden;">
+
+  <!-- GLOBAL BACKGROUND ORBS -->
+  <div style="position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;">
+    <div style="position:absolute;top:-120px;left:-80px;width:420px;height:420px;border-radius:50%;background:{{bgColor}};opacity:0.18;filter:blur(90px);animation:orbfloat 16s ease-in-out infinite;transition:background 2.5s ease;"></div>
+    <div style="position:absolute;top:30%;right:-140px;width:460px;height:460px;border-radius:50%;background:{{bgColor}};opacity:0.14;filter:blur(100px);animation:orbfloat 20s ease-in-out infinite reverse;transition:background 2.5s ease;"></div>
+    <div style="position:absolute;bottom:-100px;left:35%;width:380px;height:380px;border-radius:50%;background:{{bgColor}};opacity:0.12;filter:blur(90px);animation:orbfloat 24s ease-in-out infinite;transition:background 2.5s ease;"></div>
+  </div>
+
+  <div style="position:relative;z-index:1;">
+
+  <!-- NAV -->
+  <div class="nav-bar" style="display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:28px 32px;gap:16px;flex-wrap:wrap;">
+    <span class="glitch-letter glitch-word" data-ch="drbsec_" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px;color:{{accent}};--ac:{{accent}};"><span class="gl-in">drbsec<span style="color:#6b7280">_</span></span></span>
+    <div class="navlinks" style="display:flex;gap:28px;font-family:'JetBrains Mono',monospace;font-size:14px;">
+      <a class="navlink" href="#inicio">{{t.nav.inicio}}</a>
+      <a class="navlink" href="#presentacion">{{t.nav.presentacion}}</a>
+      <a class="navlink" href="#certificaciones">{{t.nav.certificaciones}}</a>
+      <a class="navlink" href="#servicios">{{t.nav.servicios}}</a>
+      <a class="navlink" href="#contacto">{{t.nav.contacto}}</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:2px;border:1px solid #1f2937;border-radius:6px;overflow:hidden;">
+      <button class="langbtn" onClick="{{setLangEs}}" style="color:{{langColorEs}};background:{{langBgEs}};">ES</button>
+      <button class="langbtn" onClick="{{setLangEn}}" style="color:{{langColorEn}};background:{{langBgEn}};">EN</button>
+      <button class="langbtn" onClick="{{setLangPt}}" style="color:{{langColorPt}};background:{{langBgPt}};">PT</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div id="inicio" class="hero-sec" style="max-width:1200px;margin:0 auto;padding:48px 32px 110px;position:relative;">
+    <div class="hero-grid" style="display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;color:{{accent}};font-size:14px;margin-bottom:16px;text-transform:uppercase;"><span class="glitch-letter glitch-word" data-ch="{{t.heroTag}}" style="--ac:{{accent}};"><span class="gl-in">{{t.heroTag}}</span></span></div>
+        <h1 class="hero-h1" style="margin:0 0 20px;font-size:48px;line-height:1.15;font-weight:800;color:#f9fafb;--ac:{{accent}};">
+          <sc-for list="{{nameLetters}}" as="ch" hint-placeholder-count="15">
+            <span class="glitch-letter" data-ch="{{ch.c}}"><span class="gl-in">{{ch.c}}</span></span>
+          </sc-for>
+        </h1>
+        <p class="hero-p" style="margin:0 0 28px;font-size:19px;line-height:1.6;color:#9ca3af;max-width:520px;">{{t.heroPara}}</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="#contacto" style="background:{{accent}};color:#06120d;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:15px;padding:14px 26px;border-radius:8px;display:inline-block;transition:transform .15s ease-out;{{heroContact.transformStyle}}" onMouseMove="{{heroContact.onMove}}" onMouseLeave="{{heroContact.onLeave}}">{{t.btnContact}}</a>
+          <a href="#certificaciones" style="border:1px solid #374151;color:#e5e7eb;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:15px;padding:14px 26px;border-radius:8px;display:inline-block;transition:transform .15s ease-out;{{heroCerts.transformStyle}}" onMouseMove="{{heroCerts.onMove}}" onMouseLeave="{{heroCerts.onLeave}}">{{t.btnCerts}}</a>
+        </div>
+      </div>
+      <div style="position:relative;">
+        <div class="mini-win" style="position:absolute;top:-48px;right:10px;width:200px;background:#0d1117ee;border:1px solid #1f2937;border-radius:10px;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#9ca3af;box-shadow:0 20px 40px rgba(0,0,0,0.5);animation:winfloat2 9s ease-in-out infinite;z-index:2;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;"><span style="width:6px;height:6px;border-radius:50%;background:#34d399;display:inline-block;"></span>systems: nominal</div>
+          <div>scan: completo</div>
+          <div>uptime: 99.9%</div>
+        </div>
+        <div style="background:#0d1117;border:1px solid #1f2937;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,0.55);animation:winfloat 11s ease-in-out infinite;">
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 18px;background:#12161c;border-bottom:1px solid #1f2937;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{bgColor}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transition:stroke 2.5s ease;flex-shrink:0;"><rect x="2.5" y="4" width="19" height="16" rx="3"></rect><path d="M7 10l3.5 2.5L7 15"></path><path d="M13 15.5h4"></path></svg>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b7280;">adrian@drbsec: ~</span>
+            <img src="data:image/webp;base64,UklGRjQOAABXRUJQVlA4WAoAAAAQAAAARwAAawAAQUxQSCgFAAAB8IVtm+Fq27YdVdXXbdu2bdu2rSnbtm3btpXc123b9zCTjKCrat8mutLpZFyT10RETICdjG6oqnCS4M3M3DFzvqoqu9k73397q6rKu+PiK2s+EuAJ1qz8cfDBzF/hoW/4cq26zvnLr3vQ5ZxZcCsXzC7z4t/RFOX86+dc1Cyslgt28ffOgBiTAJRiBEZvOq+FVXLOHn0IMYvWyhE272fBrYzz/m0QRYeK8BILbkVccB+jzmoJaplrXmfVigR7PTO6V81TLaxEsDtTq6BWmkOOuraFFXDu9P9VZqmJX1Z+BSp7ApElR+5j1dKcO+EvShIqozJqAoKovvNLC3YjMp2KllK+nPmlOGeVvUq1JJCQJFBJgJAENU+xypzryFXezE7wPyVJoDISQgK1jXzJn8LMfHAdeDM7zZm8neaArKUn/mlmZzyNmbmFvJ3wyG//b+sPr793VlsWbJEZ3O7Nv9v67zce4swv4O2ifcpZQgIBaXB4uH+4PxgOhgfDhAAEUqb83fOZb+Xdef7FLOacokASkhDb6+tr/9v4z+bOxs7a+r/nSSLXKedY85dzet/KvshM7UGgAa3XEGqgllM+a22C3YCoJg3miL3d4d7O/v7e9ub21v//XJAELRS5gYV5lb1D9RwolONkNp1Mp5PxeDIZJyQaQiAJoVrvsWqec78m0VYICcSCasyVKCb+GMyVnJ1xm9wKUdaCLCgEZPbP2uacg4YEAiEAISggGqgMEghRGJ67zZl3yagkIQFIAon5kgRqooIae2dp4/9I5pgm/uBtfrCPKB6XqHdaNa+yu5GOS+ImFuY5d6q/KS0267LWQpEfe28tg92OWu3E0c5gNDoajcZH46Ojo9HoaDQYbE9Qu5zSVS20sWAvIkWBUtScCIrkyXQ6m0RyLUhTijlmgSI80oK1D/ZMQKJlHM5m01GaHg4Gw8NxnAwmk+kklZoZGD3Ugi3q7XpfGMDsl89dy7mxzMRvXvq3DJvvvYwFWzyYneea176It4dTtxCoCWieIjewU17q2lc+s1mwLr235insc9Tzuq15qZ3CmsFbxy4Eb86f8TfkZWQ+54JzPnhnS/Z2gRNz7i7lL5zWOVvNU9itU1JXynsXthNsNSu712EWCCS1E5D13+tZtRKVPRwEoIVEMzO5tYUVCHY3Umapiel1LSzN26WPclYRzUUgQEUSG+dxflkh9Ik05zBfFAVEvmxhScEeTWS+6LzmnhaW4tzp/6/corUWSPrrKZ1bRuUfStRKRu7lq6XYD7Uq+rotI9idYtZqZh3dyEJnwR5FyhJLQ1LO+QEWOvJ2iaiMJIpCiBIFhABJIjO9iPluKnsaM63wjKdY1dVrcl1KcyiwSCrV+TXdPYZZIUKpW4iFGQ/ryrmz7zBLKUbes9ld1t/fRx1TmvGfMzvXjXm7yR7ND4cPEWlKFIUoRl5TfZnmf69q3rr2dvFXffe7b72e2dl2lBuLZ62f3uy27/neN19wXvPWtfdmduor3vrRr3rL6/5BV/z5dW991SNvd9XTm5nzHQWzyz3ze9u0VwsVWh70X3Q1s9BJsMt+MgKKdV3XGQkJUAnUJNexrqMAvnwVCx14u/cIYswSAlARQGqoCQKBlKKY3s/8QsFujmqVUWsEQp3W4oYWFvHhxDRNXa+tp66n6QfeL+DtvCzxsS+g+3gmc+3MneKNvR/12vZ7vV6v3+/3ez/53mWv9r2f9Pr9Xr/Xb/Z6vX6v+OPeS4Ozk+zgOvfOe9d56OJk7wFWUDgg5ggAALApAJ0BKkgAbAA+PRiJQ6IhoRbcRcwgA8SxAGrzwP43zVLF/d/wBwcpquyXpV9tPqA/LXoW9JrzAfqx+vXu3ejH0AP6H1BPoNeW3+3fwlftp6NP//zgD+c9on9w/HTzn8IPjT13ycL5H8wfVH/AeCPAC/Gf5P/VPC5+gHdX5R9AHwBet3yD+1/lx/cOcf5gPVT/Qf7r+Z/rQeDt4Z7AH8e/l/+W/MX/AfSl/Ff7X/Aftd/r/an+X/2j/c/bb9gv8f/mf+H/qn+R/5v94////b+6LqOP1DSaQFYq6er+DxbxwM7hq19sl04oR5jmtvVEeCrEN79ILOjxkNw5g1pi1zN6ZFzXoN/8ClzNsuZp0TiJ3FQTFub1g3JnxffIony8KA0KVoCWWJGoOZdrvK/voO0eZHFEafQGP1U/Pb5inIyd2im5qc/7tzXiNYc915d3vHKR5xw3wAD+/u6qCx1tdb0CrYeA93XWMRUJBwhYylGHgb0W3jZcEcdquwv/O11tFW87Gei9UceoDjjMZmvmy7/DLET2z4wbdF5PQf80iZ058bwtX15RV7A0jP//LklPX9KLxO0/4sc8PZT0wZja6CiPh/eIg0sNWfbqcRTvntqI11QoP84n5cE3X963ClH+QCQ2pGqEOQLG0QSNP+ZXixeM2QmQrjRR523O+3m9Gu+RWGFlFvOEh8BGsaU3vJXNYoqIE13Pm7VjBRXyqLe+Oa89hNoaMbUdWPv+Wwl+iqTW2V5nIemDpmfsm7yAQZxruIRw0woN9XVEp9fg35/6b2u/XkCtrYAdUFGAMveFKCHvZLjzKw5LL2kG0tnU3VDG//xyLl/c3BnYzpX2/xAsSsct6TxwKVPYfWR0bOE2v6NkQxquGbyGuPjs9VGH1UQP4zKljtIZC2Higospj4Ato1zscJ7QOggUxB8PwYWoPLoRiFNfBpNSfwqsa0IXxgrPVG8XKKogBcFTfFGwd3qTOi677P0YHH0IGuZBffwV+34hicYrkqPGjSTkfqoyTbMStqfRcNZFzxdFk4n4olPWA52npo+pX0N95rvoF31n/9FmykDPhsbQZ1LmcGUbKkCnlfNyeyX/sQzQTPn1cy4XJN2pJ3X15l8NXJVog/OatE1TLbUVyj9siNSQwHnmhNl9HDQ8SRG/zSO4c7B0rAzNB7vcGF0YGo7TK35jnsXMcg4gvW9pP7IxL1HznfNsKor+LJNQAWS4LUT50N0Lz/g7n4c5ZNvSOtv93XLUjjrd/9+WoTQhuzpi20rjtijqdt+Gh7l7KLRiVL5yP/j1mcaBfbSn5WEuPfCB4m2g1fInzkdA+goelyGrGK72RlxOw5V9tsG+L20j9BveQLh/8Y6IWqduNZT/278ujQSOobObvIRGUmW+x8eT6Qcwy1cKrTPFoIyTUY5OV7QFJPkySccv8/+LnciPo9F85qVI91rzvmYl6dAfVSdBf/tuHQncZ/aT/Fop0ck+EPpjY2RPh5Hn/896zoocpr8S+hXMdCJ0o0hCdQiuuW8iUVuensoAIwJygzWf+jUMkogP9kkbhMekF61uD9I/nfEtSrbCvebDwb42gktxxyv6jf+t/t3K5VfjjUMhcTjeuiQngOPrYLascyqYOGWRLRTCkED01mKl68jmvQDgSZCI1b+1W27vMBfWTZAvMqYV8pHUI7fNZiOqywsBrv/F/7i3KWr8MmqmnljKKg4AFVIW2HK+ib68uGkGnA10lHradbZupIRjT7L9qSDRUtfIKIEE8JB0FIMJy4t5nUFkw3w4+NGum2CvK9G/932ZSLn24elrc1QKOZbpj0QK6JSOI2QF29CT2+Ors2Job5Y/UNjtwHCSTwQc/zR3/cYrbd6zRRhuc2tM1pl30WHikKo8DOaWTckVIGXL/h05osD/aIjLFzCt/oyj9ky3+QpEc54/gWvK6iT1UptaA8MYA7/fL7Ui86iaahNutYdKTPIktgtpac/l1nA6qPGo7sRr5JyZptvCiUTwjLLYfEnBevItgjGKi9//Cd4KEGO0lfBd6kECUlgbsgDMLUZvdADrbMk+uFrrNSuANrzGkGc8xNNyxPCvTkcEU3mDeIsCbfZ9+tK56fhgH+B69PSeT2N8k18MB64+NF9X3l+VNaIijcnTqcU7AhwQzZM/7pNtid0lRqUKkzgllWgnQk1PJ7Z4iv/iSxz3p6016DbjYLziDQ/jih+af3PIODslhCm4Ia/Gk1xU+QQn897fCKGkR438AgH82DTEVb/Cs5MMKtQaD8OFuWxqC+dSd+oTbsrOfZnwk0cbIhy40QsLK3DKP6T6Oe8FfY+z9BcXcYNmx7bk7SPrA6iiO+K9BEp097BS4djxBOln/EP24IjXpyrar3IU+Q8QPNcg+9qDzf1sXIuD8aB9vvVZWXEqDQbYN/kV9C1stcn9H3FfBEfduTvZHofxuPBV78kMrp2H1gDM/MeWZ6DpsTVcSXia6+If//3focRaos/L/yTmd45u0UoynWzjdkKNfSenz2ISb3krDYM/WPABz+g5Q+LD6pIxhUXSpRLENfYYr1FFs+q/T8fN//z0nTz+PJr1laRvghF8x/dJ26L948E4mkOh8qoFz2vFpvvXMGgMm7vue78+t5y8HXQAQfYtwimnn19PccJch3pLy/0izCAlAikd3CTXzMB7AneMBoosA8FZdkFJIPAK+CRCXtDhXz3E1KxTRtNPjCxnQ6ppU6SrXZ66BgMbHNeWvOUh9bCmwoRkzwSxHwOwifwsPSrcR+Hjk8FyMWgZUWZ1O9mEfwCo4NiqYvxPFMsjFy0+qE17ZK+AbbU3wy7Z1vL3KokB+lIWyqYD2zoptTz+6qaN/CVWjJzCvu+nybrwdoFESOcsimpnmoJYWSeJMUyob7nkxNy7aOXyBbfmLiBgK3ow4p6IVPq0mQ22CYhEWWp+mkzc4+/oc4Z0GSJ9ff91f65LZbU+24aiwZ9dSaBoHmOUgUD4vkX4ulmhOurGmiX5Beh4JKBaeWL0Q2ZiWcbatGBN45L4Sn/uxUQs9CO0AAAAAAA=" alt="Mascota DRBSEC" draggable="false" style="height:34px;width:auto;margin:-6px 0;flex-shrink:0;" />
+          </div>
+          <div style="position:relative;padding:28px 26px;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.85;color:#e5e7eb;white-space:pre-wrap;min-height:250px;"><sc-for list="{{termPieces}}" as="p" hint-placeholder-count="12"><span style="color:{{p.c}}">{{p.t}}</span></sc-for><span style="display:inline-block;width:8px;height:15px;background:{{accent}};animation:blink 1s step-end infinite;vertical-align:-2px;"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRESENTACION -->
+  <div id="presentacion" style="position:relative;overflow:hidden;background:{{bgPanel}};border-top:1px solid #1f2937;border-bottom:1px solid #1f2937;backdrop-filter:blur(6px);transition:background 2.5s ease;">
+    <div class="bgcircuit" aria-hidden="true" style="z-index:0;--cyc:{{bgGrid}};"></div>
+    <div class="scanbeam" aria-hidden="true" style="--beam:{{bgGlow}};"></div>
+    <div aria-hidden="true" style="position:absolute;inset:0;z-index:0;pointer-events:none;--cyc:{{bgColor}};">
+      <div class="pingdot" style="top:18%;left:8%;animation:pingfade 3.4s ease-out infinite;"></div>
+      <div class="pingdot" style="top:62%;left:22%;animation:pingfade 4.1s ease-out infinite 1s;"></div>
+      <div class="pingdot" style="top:30%;left:48%;animation:pingfade 3.8s ease-out infinite 2s;"></div>
+      <div class="pingdot" style="top:78%;left:66%;animation:pingfade 4.4s ease-out infinite .5s;"></div>
+      <div class="pingdot" style="top:24%;left:84%;animation:pingfade 3.6s ease-out infinite 1.6s;"></div>
+      <div class="pingdot" style="top:70%;left:93%;animation:pingfade 4.8s ease-out infinite 2.4s;"></div>
+    </div>
+    <div class="sec-pad" style="position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:96px 32px;">
+      <div style="text-align:center;font-family:'JetBrains Mono',monospace;color:{{accent}};font-size:14px;margin-bottom:14px;"><span class="glitch-letter glitch-word" data-ch="{{t.presLabel}}" style="--ac:{{accent}};"><span class="gl-in">{{t.presLabel}}</span></span></div>
+      <h2 style="margin:0 0 28px;font-size:32px;color:#f9fafb;text-align:center;">{{t.presTitle}}</h2>
+      <p class="pres-p" style="font-size:16.5px;line-height:1.85;color:#c4c9d1;margin:0 auto 48px;text-align:justify;max-width:880px;">{{t.presPara}}</p>
+
+      <div class="skills-grid" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:start;">
+        <div class="skill-box" style="background:#0a0e0f;border:1px solid #1f2937;border-radius:12px;padding:18px 20px;--cyc:{{bgColor}};">
+          <div style="font-family:'JetBrains Mono',monospace;color:{{accent}};font-size:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid #1f2937;">{{t.skillMeth}}</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">OWASP</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">OSSTMM</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">OWASP MAS</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">OWISAM</div>
+        </div>
+        <div class="skill-box" style="background:#0a0e0f;border:1px solid #1f2937;border-radius:12px;padding:18px 20px;--cyc:{{bgColor}};">
+          <div style="font-family:'JetBrains Mono',monospace;color:{{accent}};font-size:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid #1f2937;">{{t.skillPentest}}</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">Web · API</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">Infraestructura</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">Directorio Activo (AD)</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">Móvil (Android / iOS)</div>
+        </div>
+        <div class="skill-box" style="background:#0a0e0f;border:1px solid #1f2937;border-radius:12px;padding:18px 20px;--cyc:{{bgColor}};">
+          <div style="font-family:'JetBrains Mono',monospace;color:{{accent}};font-size:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid #1f2937;">{{t.skillTools}}</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">Burp Suite</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">Qualys Guard</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">Acunetix</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">Strix</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">Tenable One</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">Pentera</div>
+        </div>
+        <div class="skill-box" style="background:#0a0e0f;border:1px solid #1f2937;border-radius:12px;padding:18px 20px;--cyc:{{bgColor}};">
+          <div style="font-family:'JetBrains Mono',monospace;color:{{accent}};font-size:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid #1f2937;">{{t.skillLang}}</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">Python · Bash</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">PHP · JavaScript</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">Java · HTML</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">PowerShell</div>
+        </div>
+        <div class="skill-box" style="background:#0a0e0f;border:1px solid #1f2937;border-radius:12px;padding:18px 20px;--cyc:{{bgColor}};">
+          <div style="font-family:'JetBrains Mono',monospace;color:{{accent}};font-size:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid #1f2937;">{{t.skillSocial}}</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">{{t.skillSocialVal1}}</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">Phishing</div>
+          <div style="font-size:13px;color:#b4bcc8;line-height:1;padding:7px 0;">Smishing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICACIONES -->
+  <div id="certificaciones" style="position:relative;overflow:hidden;">
+    <div aria-hidden="true" style="position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;mask-image:linear-gradient(to bottom,transparent,black 15%,black 85%,transparent);">
+      <sc-for list="{{matrixColsWide}}" as="col" hint-placeholder-count="42">
+        <div class="{{col.cls}}" style="position:absolute;top:0;left:{{col.left}};width:16px;height:100%;overflow:hidden;">
+          <div style="position:absolute;top:-45%;left:0;font-family:'JetBrains Mono',monospace;font-size:{{col.size}};line-height:1.35;color:{{bgColor}};opacity:{{col.opacity}};text-shadow:0 0 6px {{bgColor}};animation:matrixfall {{col.duration}} linear infinite;animation-delay:{{col.delay}};transition:color 2.5s ease;">ナ<br>ミ<br>1<br>ウ<br>0<br>ソ<br>1<br>ラ<br>0<br>ハ<br>1<br>ミ<br>0<br>ワ<br>1<br>ツ<br>0</div>
+        </div>
+      </sc-for>
+    </div>
+    <div class="sec-pad" style="position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:88px 32px;">
+      <div style="font-family:'JetBrains Mono',monospace;color:{{accent}};font-size:14px;margin-bottom:14px;"><span class="glitch-letter glitch-word" data-ch="{{t.certLabel}}" style="--ac:{{accent}};"><span class="gl-in">{{t.certLabel}}</span></span></div>
+      <h2 style="margin:0 0 10px;font-size:32px;color:#f9fafb;">{{t.certTitle}}</h2>
+      <p style="margin:0 0 36px;font-size:13px;color:#6b7280;max-width:640px;line-height:1.6;">{{t.certNote}}</p>
+      <div class="certs-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;">
+        <sc-for list="{{certs}}" as="cert" hint-placeholder-count="8">
+          <button class="rawbtn" style="background:#0d1117;border:1px solid #1f2937;border-radius:10px;padding:22px 16px;text-align:center;transition:transform .15s ease-out,border-color .15s;{{cert.transformStyle}}" onMouseMove="{{cert.onMove}}" onMouseLeave="{{cert.onLeave}}" onClick="{{cert.onOpen}}">
+            <div style="width:56px;height:56px;margin:0 auto 14px;border-radius:50%;border:2px solid {{accent}};display:flex;align-items:center;justify-content:center;position:relative;">
+              <div style="position:absolute;inset:4px;border-radius:50%;border:1px solid #2a3344;"></div>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{cert.icon}}"></path></svg>
+            </div>
+            <div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:18px;color:#f3f4f6;margin-bottom:6px;">{{cert.acr}}</div>
+            <div style="font-size:11.5px;color:#8b93a1;line-height:1.4;">{{cert.name}}</div>
+            <div style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:{{accent}};">{{t.certMore}}</div>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <div id="servicios" onMouseMove="{{onServiceMove}}" onMouseLeave="{{onServiceLeave}}" style="position:relative;overflow:hidden;background:#0d1117cc;border-top:1px solid #1f2937;border-bottom:1px solid #1f2937;backdrop-filter:blur(6px);">
+    <div aria-hidden="true" style="position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;">
+      <div style="position:absolute;inset:0;background:{{spotlightBg}};opacity:{{hoverOpacity}};transition:opacity .2s,background 2.5s ease;"></div>
+      <div style="position:absolute;top:{{mouseY}}%;left:{{mouseX}}%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:{{bgColor}};box-shadow:0 0 24px 8px {{bgColor}};opacity:{{hoverOpacity}};transition:opacity .2s,background 2.5s ease;"></div>
+      <sc-for list="{{trail}}" as="t2" hint-placeholder-count="0">
+        <div style="position:absolute;top:{{t2.y}}%;left:{{t2.x}}%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:{{bgColor}};animation:pingfade 0.9s ease-out forwards;"></div>
+      </sc-for>
+    </div>
+    <div class="sec-pad" style="position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:88px 32px;">
+      <div style="font-family:'JetBrains Mono',monospace;color:{{accent}};font-size:14px;margin-bottom:14px;"><span class="glitch-letter glitch-word" data-ch="{{t.svcLabel}}" style="--ac:{{accent}};"><span class="gl-in">{{t.svcLabel}}</span></span></div>
+      <h2 style="margin:0 0 10px;font-size:32px;color:#f9fafb;">{{t.svcTitle}}</h2>
+      <p style="margin:0 0 36px;font-size:13px;color:#6b7280;max-width:640px;line-height:1.6;">{{t.svcNote}}</p>
+      <div class="services-grid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;">
+        <sc-for list="{{services}}" as="svc" hint-placeholder-count="6">
+          <button class="rawbtn" style="background:#0a0e0f;border:1px solid #1f2937;border-radius:12px;padding:26px 24px;transition:transform .15s ease-out,border-color .15s;{{svc.transformStyle}}" onMouseMove="{{svc.onMove}}" onMouseLeave="{{svc.onLeave}}" onClick="{{svc.onOpen}}">
+            <div style="width:40px;height:40px;border-radius:8px;background:#121820;display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{svc.icon}}"></path></svg>
+            </div>
+            <div style="font-size:17px;font-weight:600;color:#f3f4f6;margin-bottom:10px;text-align:left;">{{svc.title}}</div>
+            <div style="font-size:14px;line-height:1.6;color:#9ca3af;text-align:left;">{{svc.desc}}</div>
+            <div style="margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:{{accent}};text-align:left;">{{t.svcMore}}</div>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACTO -->
+  <div id="contacto" style="position:relative;overflow:hidden;background:{{bgPanel}};border-top:1px solid #1f2937;transition:background 2.5s ease;">
+    <div class="bgpulse" aria-hidden="true" style="position:absolute;inset:0;z-index:0;--cyc:{{bgColor}};pointer-events:none;overflow:hidden;"></div>
+    <div class="sonar" aria-hidden="true" style="--ring:{{bgRing}};--sweep:{{bgSweep}};"></div>
+    <div class="sec-pad" style="position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:88px 32px;">
+      <div style="font-family:'JetBrains Mono',monospace;color:{{accent}};font-size:14px;margin-bottom:14px;"><span class="glitch-letter glitch-word" data-ch="{{t.contactLabel}}" style="--ac:{{accent}};"><span class="gl-in">{{t.contactLabel}}</span></span></div>
+      <h2 style="margin:0 0 16px;font-size:32px;color:#f9fafb;">{{t.contactTitle}}</h2>
+      <p style="max-width:560px;font-size:16px;line-height:1.7;color:#9ca3af;margin:0 0 40px;">{{t.contactPara}}</p>
+      <div class="contact-row" style="display:flex;gap:16px;flex-wrap:wrap;">
+        <sc-for list="{{contacts}}" as="c" hint-placeholder-count="4">
+          <a href="{{c.href}}" target="_blank" rel="noopener noreferrer" aria-label="{{c.label}}" style="display:flex;align-items:center;gap:10px;background:#0d1117;border:1px solid #1f2937;border-radius:8px;padding:14px 20px;color:#e5e7eb;font-size:14px;transition:transform .15s ease-out,border-color .15s;{{c.transformStyle}}" onMouseMove="{{c.onMove}}" onMouseLeave="{{c.onLeave}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg>
+            {{c.label}}
+          </a>
+        </sc-for>
+      </div>
+      <p style="margin:18px 0 0;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;color:#6b7280;max-width:560px;">{{t.linkedinNote}}</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="border-top:1px solid #1f2937;">
+    <div class="foot-bar" style="max-width:1200px;margin:0 auto;padding:28px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#6b7280;">
+      <span style="display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;">© 2026 DRBSEC — Adrian Rubio B. - {{t.cityText}}
+        <a class="map-pin" href="https://www.google.com/maps/search/?api=1&query=Bogot%C3%A1%2C%20Colombia" target="_blank" rel="noopener noreferrer" aria-label="{{t.mapLabel}}" title="{{t.mapLabel}}" style="--cyc:{{bgColor}};">
+          <span class="map-pin-ring"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{bgColor}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:relative;transition:stroke 2.5s ease;"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"></path><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"></path></svg>
+        </a>
+      </span>
+      <span>{{t.footerTag}}</span>
+    </div>
+  </div>
+
+  </div>
+
+  <!-- MODAL -->
+  <sc-if value="{{modalOpen}}" hint-placeholder-val="{{false}}">
+    <div class="modal-ov" style="position:fixed;inset:0;z-index:50;background:rgba(2,4,6,0.78);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:24px;" onClick="{{closeModal}}">
+      <div class="modal-card" style="background:#0d1117;border:1px solid #243146;border-radius:14px;max-width:620px;width:100%;max-height:85vh;overflow:hidden;padding:0;position:relative;box-shadow:0 40px 100px rgba(0,0,0,0.6);" onClick="{{stopProp}}" onMouseMove="{{onServiceMove}}" onMouseLeave="{{onServiceLeave}}">
+    <div aria-hidden="true" style="position:absolute;inset:0;z-index:0;opacity:0.3;pointer-events:none;overflow:hidden;">
+      <div style="position:absolute;inset:0;background:{{spotlightBg}};opacity:{{hoverOpacity}};transition:opacity .2s,background 2.5s ease;"></div>
+      <div style="position:absolute;top:{{mouseY}}%;left:{{mouseX}}%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:{{bgColor}};box-shadow:0 0 24px 8px {{bgColor}};opacity:{{hoverOpacity}};transition:opacity .2s,background 2.5s ease;"></div>
+      <sc-for list="{{trail}}" as="t2" hint-placeholder-count="0">
+        <div style="position:absolute;top:{{t2.y}}%;left:{{t2.x}}%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:{{bgColor}};animation:pingfade 0.9s ease-out forwards;"></div>
+      </sc-for>
+    </div>
+        <button class="rawbtn" aria-label="{{t.modalClose}}" onClick="{{closeModal}}" style="position:absolute;z-index:3;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:#161b22;display:flex;align-items:center;justify-content:center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="M6 6l12 12"></path></svg>
+        </button>
+        <div class="modal-in" style="position:relative;z-index:1;max-height:85vh;overflow-y:auto;padding:36px;">
+        <div style="width:56px;height:56px;border-radius:10px;background:#121820;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{modalService.icon}}"></path></svg>
+        </div>
+        <h3 style="margin:0 0 14px;font-size:24px;color:#f9fafb;">{{modalService.title}}</h3>
+        <p style="margin:0 0 22px;font-size:15px;line-height:1.75;color:#c4c9d1;">{{modalService.longDesc}}</p>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{accent}};margin-bottom:14px;">{{t.modalIncludes}}</div>
+        <div style="display:flex;align-items:center;margin:0 0 8px;">
+          <div style="flex-shrink:0;width:34px;height:34px;border-radius:9px;background:#121820;border:1px solid {{accent}};display:flex;align-items:center;justify-content:center;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{modalService.icon}}"></path></svg>
+          </div>
+          <sc-for list="{{modalPhases}}" as="ph" hint-placeholder-count="6">
+            <div style="{{ph.segStyle}}"></div>
+            <button class="rawbtn ph-dot" title="{{ph.title}}" aria-label="{{ph.title}}" onClick="{{ph.onSelect}}" style="{{ph.dotStyle}}">{{ph.n}}</button>
+          </sc-for>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#6b7280;margin:0 0 22px;line-height:1.5;">{{phaseCounter}}</div>
+        <div style="display:flex;flex-direction:column;">
+          <sc-for list="{{modalPhases}}" as="ph" hint-placeholder-count="6">
+            <div id="ph-card-{{ph.i}}" style="{{ph.rowStyle}}">
+              <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+                <button class="rawbtn ph-dot" aria-label="{{ph.title}}" onClick="{{ph.onSelect}}" style="{{ph.dotStyle}}">{{ph.n}}</button>
+                <div style="{{ph.lineStyle}}"></div>
+              </div>
+              <div style="flex:1;min-width:0;padding-bottom:18px;">
+                <button class="rawbtn ph-title" onClick="{{ph.onSelect}}" style="{{ph.titleStyle}}">{{ph.title}}</button>
+                <sc-if value="{{ph.hasTools}}" hint-placeholder-val="{{true}}">
+                  <div style="display:flex;flex-wrap:wrap;margin-top:4px;">
+                    <sc-for list="{{ph.tools}}" as="tl" hint-placeholder-count="3">
+                      <span style="{{ph.chipStyle}}">{{tl.t}}</span>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <div style="{{ph.descWrapStyle}}">
+                  <div style="overflow:hidden;min-height:0;">
+                    <div style="font-size:13.5px;line-height:1.75;color:#9ca3af;padding-top:8px;">{{ph.desc}}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- MODAL CERTIFICACIONES -->
+  <sc-if value="{{certModalOpen}}" hint-placeholder-val="{{false}}">
+    <div class="modal-ov" style="position:fixed;inset:0;z-index:51;background:rgba(2,4,6,0.78);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:24px;" onClick="{{closeCertModal}}">
+      <div class="modal-card" style="background:#0d1117;border:1px solid #243146;border-radius:14px;max-width:640px;width:100%;max-height:88vh;overflow:hidden;padding:0;position:relative;box-shadow:0 40px 100px rgba(0,0,0,0.6);" onClick="{{stopProp}}">
+    <div aria-hidden="true" style="position:absolute;inset:0;z-index:0;opacity:0.28;pointer-events:none;overflow:hidden;mask-image:linear-gradient(to bottom,transparent,black 15%,black 85%,transparent);">
+      <sc-for list="{{matrixCols}}" as="col" hint-placeholder-count="22">
+        <div style="position:absolute;top:0;left:{{col.left}};width:16px;height:100%;overflow:hidden;">
+          <div style="position:absolute;top:-45%;left:0;font-family:'JetBrains Mono',monospace;font-size:{{col.size}};line-height:1.35;color:{{bgColor}};opacity:{{col.opacity}};text-shadow:0 0 6px {{bgColor}};animation:matrixfall {{col.duration}} linear infinite;animation-delay:{{col.delay}};transition:color 2.5s ease;">ナ<br>ミ<br>1<br>ウ<br>0<br>ソ<br>1<br>ラ<br>0<br>ハ<br>1<br>ミ<br>0<br>ワ<br>1<br>ツ<br>0</div>
+        </div>
+      </sc-for>
+    </div>
+        <button class="rawbtn" aria-label="{{t.modalClose}}" onClick="{{closeCertModal}}" style="position:absolute;z-index:3;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:#161b22;display:flex;align-items:center;justify-content:center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="M6 6l12 12"></path></svg>
+        </button>
+        <div class="modal-in" style="position:relative;z-index:1;max-height:88vh;overflow-y:auto;padding:32px;">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+          <div style="width:48px;height:48px;border-radius:10px;background:#121820;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{modalCert.icon}}"></path></svg>
+          </div>
+          <div>
+            <div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px;color:#f3f4f6;">{{modalCert.acr}}</div>
+            <div style="font-size:13px;color:#8b93a1;">{{modalCert.name}}</div>
+          </div>
+        </div>
+        <sc-if value="{{modalCert.hasInfo}}" hint-placeholder-val="{{false}}">
+          <div>
+            <p style="margin:0 0 18px;font-size:14.5px;line-height:1.75;color:#c4c9d1;">{{modalCert.desc}}</p>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px;">
+              <div style="background:#0a0e0f;border:1px solid #1f2937;border-radius:8px;padding:10px 12px;"><div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#6b7280;margin-bottom:4px;">{{t.certIssuer}}</div><div style="font-size:13px;color:#e5e7eb;">{{modalCert.issuer}}</div></div>
+              <div style="background:#0a0e0f;border:1px solid #1f2937;border-radius:8px;padding:10px 12px;"><div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#6b7280;margin-bottom:4px;">{{t.certAwarded}}</div><div style="font-size:13px;color:#e5e7eb;">{{modalCert.awarded}}</div></div>
+              <div style="background:#0a0e0f;border:1px solid #1f2937;border-radius:8px;padding:10px 12px;"><div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#6b7280;margin-bottom:4px;">{{t.certValidity}}</div><div style="font-size:13px;color:#e5e7eb;">{{modalCert.validity}}</div></div>
+            </div>
+            <sc-if value="{{modalCert.hasFormat}}" hint-placeholder-val="{{true}}">
+              <div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{accent}};margin-bottom:6px;">{{t.certFormat}}</div>
+                <p style="margin:0 0 18px;font-size:13.5px;line-height:1.7;color:#9ca3af;">{{modalCert.format}}</p>
+              </div>
+            </sc-if>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{accent}};margin-bottom:8px;">{{t.certValidates}}</div>
+            <ul style="margin:0 0 22px;padding-left:20px;color:#9ca3af;font-size:13.5px;line-height:1.85;">
+              <sc-for list="{{modalCert.bullets}}" as="b" hint-placeholder-count="4">
+                <li>{{b.t}}</li>
+              </sc-for>
+            </ul>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{accent}};margin-bottom:8px;">{{t.certSkills}}</div>
+            <ul style="margin:0 0 22px;padding-left:20px;color:#9ca3af;font-size:13.5px;line-height:1.85;">
+              <sc-for list="{{modalCert.skills}}" as="sk" hint-placeholder-count="4">
+                <li>{{sk.t}}</li>
+              </sc-for>
+            </ul>
+            <div style="border:1px solid {{accent}};background:#0a0e0f;border-radius:10px;padding:16px 18px;box-shadow:0 0 22px {{bgSoft}};">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#9ca3af;margin-bottom:6px;">{{modalCert.idLabel}}</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:22px;letter-spacing:1px;word-break:break-all;color:{{accent}};text-shadow:0 0 12px {{accent}};user-select:all;">{{modalCert.certId}}</div>
+              <div style="font-size:12px;color:#6b7280;margin-top:6px;">{{t.certIdHint}}</div>
+            </div>
+            <a href="{{modalCert.url}}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:{{accent}};border-bottom:1px solid {{accent}};padding-bottom:2px;">{{t.certLinkPre}} {{modalCert.issuer}} →</a>
+          </div>
+        </sc-if>
+        <sc-if value="{{modalCert.noInfo}}" hint-placeholder-val="{{true}}">
+          <p style="margin:0;font-size:14px;line-height:1.75;color:#9ca3af;">{{t.certModalNote}}</p>
+        </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div></template>
+<script>
+/* Mini motor de plantillas para DRBSEC (sin dependencias).
+   Soporta {{ruta}}, <sc-for list as>, <sc-if value>, eventos onXxx="{{fn}}"
+   y actualiza el DOM existente sin recrearlo (para no reiniciar animaciones). */
+(function () {
+  'use strict';
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function DCLogic(props) {
+    this.props = props || {};
+    this.state = {};
+    this._queued = false;
+  }
+  DCLogic.prototype.setState = function (patch) {
+    if (typeof patch === 'function') patch = patch(this.state);
+    this.state = Object.assign({}, this.state, patch);
+    this._schedule();
+  };
+  DCLogic.prototype._schedule = function () {
+    var self = this;
+    if (self._queued || !self._render) return;
+    self._queued = true;
+    requestAnimationFrame(function () { self._queued = false; self._render(); });
+  };
+  window.DCLogic = DCLogic;
+
+  function resolve(path, scope) {
+    var parts = path.trim().split('.');
+    var cur = scope[parts[0]];
+    for (var i = 1; i < parts.length; i++) {
+      if (cur == null) return undefined;
+      cur = cur[parts[i]];
+    }
+    return cur;
+  }
+  var WHOLE = /^\s*\{\{\s*([^{}]+?)\s*\}\}\s*$/;
+  var HOLE = /\{\{\s*([^{}]+?)\s*\}\}/g;
+  function interpolate(str, scope) {
+    return str.replace(HOLE, function (_, p) {
+      var v = resolve(p, scope);
+      return v == null || typeof v === 'object' || typeof v === 'function' ? '' : String(v);
+    });
+  }
+
+  function build(node, scope, out) {
+    if (node.nodeType === 3) {
+      out.push(document.createTextNode(interpolate(node.nodeValue, scope)));
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var list = resolve(WHOLE.exec(node.getAttribute('list'))[1], scope) || [];
+      var as = node.getAttribute('as');
+      for (var i = 0; i < list.length; i++) {
+        var child = Object.create(scope);
+        child[as] = list[i];
+        buildChildren(node, child, out);
+      }
+      return;
+    }
+    if (tag === 'sc-if') {
+      var m = WHOLE.exec(node.getAttribute('value'));
+      var val = m ? resolve(m[1], scope) : node.getAttribute('value');
+      if (val && val !== 'false') buildChildren(node, scope, out);
+      return;
+    }
+    var el = document.createElementNS(node.namespaceURI, node.localName);
+    var handlers = null;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a];
+      var name = at.name, value = at.value;
+      var w = WHOLE.exec(value);
+      if (/^on[a-z]+$/.test(name) && w) {
+        var fn = resolve(w[1], scope);
+        if (typeof fn === 'function') {
+          (handlers = handlers || {})[name.slice(2)] = fn;
+        }
+        continue;
+      }
+      el.setAttribute(name, value.indexOf('{{') >= 0 ? interpolate(value, scope) : value);
+    }
+    if (handlers) wire(el, handlers);
+    var kids = [];
+    buildChildren(node, scope, kids);
+    for (var k = 0; k < kids.length; k++) el.appendChild(kids[k]);
+    out.push(el);
+  }
+  function buildChildren(node, scope, out) {
+    var c = node.childNodes;
+    var ctl = node.localName === 'sc-for' || node.localName === 'sc-if';
+    for (var i = 0; i < c.length; i++) {
+      if (ctl && c[i].nodeType === 3 && !c[i].nodeValue.trim()) continue;
+      build(c[i], scope, out);
+    }
+  }
+
+  function wire(el, handlers) {
+    var h = el.__h || (el.__h = {});
+    Object.keys(handlers).forEach(function (type) {
+      if (!h[type]) {
+        el.addEventListener(type, function (e) {
+          var f = el.__h[type];
+          if (f) f.call(null, e);
+        });
+      }
+      h[type] = handlers[type];
+    });
+  }
+
+  function sameKind(a, b) {
+    return a.nodeType === b.nodeType && a.nodeName === b.nodeName;
+  }
+  function patch(live, next) {
+    if (live.nodeType === 3) {
+      if (live.nodeValue !== next.nodeValue) live.nodeValue = next.nodeValue;
+      return;
+    }
+    var i, name;
+    var seen = {};
+    for (i = 0; i < next.attributes.length; i++) {
+      name = next.attributes[i].name;
+      seen[name] = 1;
+      var nv = next.attributes[i].value;
+      if (live.getAttribute(name) !== nv) live.setAttribute(name, nv);
+    }
+    for (i = live.attributes.length - 1; i >= 0; i--) {
+      name = live.attributes[i].name;
+      if (!seen[name]) live.removeAttribute(name);
+    }
+    if (next.__h) wire(live, next.__h);
+    if (live.__h) {
+      Object.keys(live.__h).forEach(function (t) {
+        if (!next.__h || !next.__h[t]) live.__h[t] = null;
+      });
+    }
+    patchChildren(live, next);
+  }
+  function patchChildren(live, next) {
+    var lcArr = Array.prototype.slice.call(live.childNodes);
+    var ncArr = Array.prototype.slice.call(next.childNodes);
+    var i;
+    for (i = 0; i < ncArr.length; i++) {
+      var l = lcArr[i], nn = ncArr[i];
+      if (!l) live.appendChild(nn);
+      else if (sameKind(l, nn)) patch(l, nn);
+      else live.replaceChild(nn, l);
+    }
+    for (i = lcArr.length - 1; i >= ncArr.length; i--) live.removeChild(lcArr[i]);
+  }
+
+  window.mountDC = function (Component, tplEl, rootEl, props) {
+    var inst = new Component(props);
+    var tpl = tplEl.content;
+    var started = false;
+    inst._render = function () {
+      var scope = Object.assign({}, inst.renderVals());
+      var out = [];
+      buildChildren(tpl, scope, out);
+      var frag = document.createElement('div');
+      out.forEach(function (n) { frag.appendChild(n); });
+      if (!started) {
+        while (frag.firstChild) rootEl.appendChild(frag.firstChild);
+        started = true;
+      } else {
+        patchChildren(rootEl, frag);
+      }
+      document.documentElement.style.overflow = rootEl.querySelector('.modal-ov') ? 'hidden' : '';
+      var l = inst.state && inst.state.lang;
+      if (l && document.documentElement.lang !== l) document.documentElement.lang = l;
+    };
+    inst._render();
+    if (inst.componentDidMount) inst.componentDidMount();
+    window.addEventListener('pagehide', function () {
+      if (inst.componentWillUnmount) inst.componentWillUnmount();
+    });
+    return inst;
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { selected: null, tilt: {}, mouseX: 50, mouseY: 50, hovering: false, trail: [], lang: 'es', bgIndex: 0 };
+  }
+  componentDidMount() {
+    this._onKey = (e) => {
+      if (e.key === 'Escape' && (this.state.selected != null || this.state.selectedCert != null)) {
+        this.setState({ selected: null, selectedCert: null });
+      }
+    };
+    window.addEventListener('keydown', this._onKey);
+    this._bgTimer = setInterval(() => {
+      this.setState({ bgIndex: ((this.state.bgIndex || 0) + 1) % 8 });
+    }, 8000);
+    this._termTimer = setInterval(() => {
+      const full = this._termFullLen || 0;
+      const typed = this.state.termTyped || 0;
+      if (typed < full) {
+        this.setState({ termTyped: typed + 1 });
+      } else if (!this._termPausing) {
+        this._termPausing = true;
+        setTimeout(() => {
+          this._termPausing = false;
+          this.setState({ termTyped: 0 });
+        }, 2600);
+      }
+    }, 28);
+  }
+  componentWillUnmount() {
+    if (this._onKey) window.removeEventListener('keydown', this._onKey);
+    if (this._bgTimer) clearInterval(this._bgTimer);
+    if (this._termTimer) clearInterval(this._termTimer);
+  }
+  selectPhase(i) {
+    this.setState({ activePhase: i });
+    requestAnimationFrame(() => {
+      const el = document.getElementById('ph-card-' + i);
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
+  hexToRgba(hex, alpha) {
+    let h = (hex || '#34d399').replace('#', '');
+    if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+    const num = parseInt(h, 16);
+    const r = (num >> 16) & 255, g = (num >> 8) & 255, b = num & 255;
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+  }
+  onServiceMove(e) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * 100;
+    const y = ((e.clientY - r.top) / r.height) * 100;
+    this.setState({ mouseX: x, mouseY: y, hovering: true });
+    const now = Date.now();
+    if (!this._lastTrail || now - this._lastTrail > 110) {
+      this._lastTrail = now;
+      const id = now + Math.random();
+      this.setState({ trail: [...(this.state.trail || []), { id, x, y }] });
+      setTimeout(() => {
+        this.setState({ trail: (this.state.trail || []).filter((t) => t.id !== id) });
+      }, 900);
+    }
+  }
+  onServiceLeave() {
+    this.setState({ hovering: false });
+  }
+  setTilt(key, e) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    const ry = (px - 0.5) * 14;
+    const rx = (0.5 - py) * 14;
+    this.setState({ tilt: { ...(this.state.tilt || {}), [key]: { rx, ry } } });
+  }
+  clearTilt(key) {
+    const t = { ...(this.state.tilt || {}) };
+    delete t[key];
+    this.setState({ tilt: t });
+  }
+  tiltStyle(key, accent) {
+    const t = (this.state.tilt || {})[key];
+    return t
+      ? `transform:perspective(700px) rotateX(${t.rx}deg) rotateY(${t.ry}deg) translateY(-4px);border-color:${accent};`
+      : `transform:perspective(700px) rotateX(0deg) rotateY(0deg);`;
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#34d399';
+    const lang = this.state.lang || 'es';
+
+    const dict = {
+      es: {
+        nav:{inicio:'Inicio', presentacion:'Presentación', servicios:'Servicios', certificaciones:'Certificaciones', contacto:'Contacto'},
+        heroTag:'// seguridad ofensiva · liderazgo técnico', heroTitle:'Adrian Rubio B.',
+        heroPara:'Líder Técnico de Hacking Ético para LATAM. Más de 12 años realizando pentesting sobre aplicaciones web, APIs, infraestructura, Directorio Activo y aplicaciones móviles (Android e iOS).',
+        btnContact:'Contactar', btnCerts:'Ver certificaciones',
+        termWhoami:'Líder Técnico de Hacking Ético — LATAM', termExp:'+12 años en ciberseguridad ofensiva (desde 2014)',
+        presLabel:'01 — PRESENTACIÓN', presTitle:'Sobre mí',
+        presPara:'Profesional certificado en seguridad ofensiva, con trayectoria desde 2014 realizando pentesting sobre aplicaciones web, APIs, infraestructura, Directorio Activo y aplicaciones móviles (Android e iOS), además de ingeniería social: concientización, phishing y smishing. Magíster en Seguridad Informática e Ingeniero de Sistemas. Actualmente lidero el equipo de Hacking Ético para LATAM en Stefanini Group, coordinando evaluaciones de seguridad ofensiva en aplicaciones web, APIs, Directorio Activo y plataformas móviles en distintos países de la región.',
+        skillMeth:'Metodologías', skillTools:'Herramientas', skillLang:'Lenguajes',
+        skillPentest:'Áreas de Pentesting', skillSocial:'Ingeniería Social', skillSocialVal1:'Concientización',
+        termAbout:'Enfocado en pentesting Web, APIs, móviles, AD, Wifi e ingeniería social',
+        certLabel:'02 — LOGROS ADQUIRIDOS', certTitle:'Certificaciones',
+        certNote:'Cada insignia representa una prueba técnica superada y las habilidades que respaldan mi trabajo en seguridad ofensiva. Haz clic en cualquiera para conocer qué evalúa el examen y qué sabe hacer quien la obtiene.',
+        certMore:'ver detalle →', certIssuer:'emisor', certAwarded:'otorgada', certValidity:'vigencia', certValidates:'qué evalúa el examen', certSkills:'qué sabe hacer quien la obtiene', certFormat:'formato del examen', certLinkPre:'Más información en', certIdHint:'Úsalo para verificar esta certificación con el emisor.',
+        certModalNote:'La información de esta certificación estará disponible próximamente.',
+        svcLabel:'03 — SERVICIOS', svcTitle:'Servicios',
+        svcNote:'Servicios de seguridad ofensiva en los que cuento con experiencia práctica en proyectos reales. Haz clic en cada tarjeta para conocer las fases, herramientas y entregables de cada servicio. Si quieres contratar uno o varios, escríbeme por cualquiera de los canales de la sección de contacto y preparo una propuesta a tu medida.',
+        svcMore:'ver más →',
+        contactLabel:'04 — CONTACTO', contactTitle:'Hablemos',
+        contactPara:'Si buscas un profesional para proyectos de pentesting, ingeniería social, Red Team o cualquiera de los servicios en los que me especializo, escríbeme por cualquiera de estos canales. Con gusto te preparo una cotización personalizada.',
+        linkedinNote:'Nota: mi perfil de LinkedIn es privado y se necesita una cuenta de LinkedIn válida para verlo.',
+        footerTag:'Ciberseguridad a tu alcance', cityText:'Bogotá, Colombia', mapLabel:'Ver Bogotá, Colombia en el mapa', modalIncludes:'metodología y herramientas', modalClose:'Cerrar', emailLabel:'Correo'
+      },
+      en: {
+        nav:{inicio:'Home', presentacion:'About', servicios:'Services', certificaciones:'Certifications', contacto:'Contact'},
+        heroTag:'// offensive security · technical leadership', heroTitle:'Adrian Rubio B.',
+        heroPara:'Technical Lead for Ethical Hacking across LATAM. Over 12 years doing penetration testing across web applications, APIs, infrastructure, Active Directory and mobile apps (Android and iOS).',
+        btnContact:'Contact', btnCerts:'View certifications',
+        termWhoami:'Technical Lead for Ethical Hacking — LATAM', termExp:'+12 years in offensive security (since 2014)',
+        presLabel:'01 — ABOUT', presTitle:'About me',
+        presPara:"Certified offensive security professional with a track record since 2014 in penetration testing across web applications, APIs, infrastructure, Active Directory and mobile apps (Android and iOS), plus social engineering: awareness, phishing and smishing. Master's degree in Information Security and a degree in Systems Engineering. Currently leading the Ethical Hacking team for LATAM at Stefanini Group, coordinating offensive security assessments across web applications, APIs, Active Directory and mobile platforms in multiple countries across the region.",
+        skillMeth:'Methodologies', skillTools:'Tools', skillLang:'Languages',
+        skillPentest:'Pentesting Areas', skillSocial:'Social Engineering', skillSocialVal1:'Awareness',
+        termAbout:'Focused on Web, API, mobile, AD, Wifi pentesting and social engineering',
+        certLabel:'02 — ACHIEVEMENTS EARNED', certTitle:'Certifications',
+        certNote:"Each badge represents a technical exam passed and the skills behind my offensive security work. Click any of them to see what the exam assesses and what its holders can do.",
+        certMore:'view details →', certIssuer:'issuer', certAwarded:'awarded', certValidity:'validity', certValidates:'what the exam evaluates', certSkills:'what a holder can do', certFormat:'exam format', certLinkPre:'More information at', certIdHint:'Use it to verify this certification with the issuer.',
+        certModalNote:'Details for this certification will be available soon.',
+        svcLabel:'03 — SERVICES', svcTitle:'Services',
+        svcNote:"Offensive security services backed by hands-on experience in real projects. Click any card to see the phases, tools and deliverables of each service. If you would like to hire one or more, reach out through any of the channels in the contact section and I will prepare a proposal tailored to you.",
+        svcMore:'see more →',
+        contactLabel:'04 — CONTACT', contactTitle:"Let's talk",
+        contactPara:"If you are looking for a professional for pentesting, social engineering, Red Team or any of the other services I specialize in, reach out through any of these channels. I will gladly prepare a personalized quote for you.",
+        linkedinNote:'Note: my LinkedIn profile is private and a valid LinkedIn account is required to view it.',
+        footerTag:'Cybersecurity within reach', cityText:'Bogotá, Colombia', mapLabel:'View Bogotá, Colombia on the map', modalIncludes:'methodology and tools', modalClose:'Close', emailLabel:'Email'
+      },
+      pt: {
+        nav:{inicio:'Início', presentacion:'Sobre', servicios:'Serviços', certificaciones:'Certificações', contacto:'Contato'},
+        heroTag:'// segurança ofensiva · liderança técnica', heroTitle:'Adrian Rubio B.',
+        heroPara:'Líder Técnico de Hacking Ético para a América Latina. Mais de 12 anos realizando pentest sobre aplicações web, APIs, infraestrutura, Active Directory e aplicativos móveis (Android e iOS).',
+        btnContact:'Contato', btnCerts:'Ver certificações',
+        termWhoami:'Líder Técnico de Hacking Ético — LATAM', termExp:'+12 anos em segurança ofensiva (desde 2014)',
+        presLabel:'01 — APRESENTAÇÃO', presTitle:'Sobre mim',
+        presPara:'Profissional certificado em segurança ofensiva, com trajetória desde 2014 realizando testes de intrusão sobre aplicações web, APIs, infraestrutura, Active Directory e aplicativos móveis (Android e iOS), além de engenharia social: conscientização, phishing e smishing. Mestrado em Segurança da Informação e graduação em Engenharia de Sistemas. Atualmente lidero a equipe de Hacking Ético para a América Latina na Stefanini Group, coordenando avaliações de segurança ofensiva em aplicações web, APIs, Active Directory e plataformas móveis em diversos países da região.',
+        skillMeth:'Metodologias', skillTools:'Ferramentas', skillLang:'Linguagens',
+        skillPentest:'Áreas de Pentest', skillSocial:'Engenharia Social', skillSocialVal1:'Conscientização',
+        termAbout:'Focado em pentest Web, APIs, móvel, AD, Wifi e engenharia social',
+        certLabel:'02 — CONQUISTAS ADQUIRIDAS', certTitle:'Certificações',
+        certNote:'Cada selo representa uma prova técnica superada e as habilidades que sustentam meu trabalho em segurança ofensiva. Clique em qualquer um para conhecer o que o exame avalia e o que sabe fazer quem o obtém.',
+        certMore:'ver detalhe →', certIssuer:'emissor', certAwarded:'concedida', certValidity:'validade', certValidates:'o que o exame avalia', certSkills:'o que sabe fazer quem a obtém', certFormat:'formato do exame', certLinkPre:'Mais informações na', certIdHint:'Use-o para verificar esta certificação com o emissor.',
+        certModalNote:'Os detalhes desta certificação estarão disponíveis em breve.',
+        svcLabel:'03 — SERVIÇOS', svcTitle:'Serviços',
+        svcNote:'Serviços de segurança ofensiva com experiência prática em projetos reais. Clique em cada card para conhecer as fases, ferramentas e entregáveis de cada serviço. Se quiser contratar um ou mais, fale comigo por qualquer um dos canais da seção de contato e preparo uma proposta sob medida para você.',
+        svcMore:'ver mais →',
+        contactLabel:'04 — CONTATO', contactTitle:'Vamos conversar',
+        contactPara:'Se você busca um profissional para projetos de pentest, engenharia social, Red Team ou qualquer um dos serviços em que sou especialista, entre em contato por qualquer um destes canais. Terei prazer em preparar uma cotação personalizada para você.',
+        linkedinNote:'Nota: meu perfil do LinkedIn é privado e é necessária uma conta válida do LinkedIn para visualizá-lo.',
+        footerTag:'Cibersegurança ao seu alcance', cityText:'Bogotá, Colômbia', mapLabel:'Ver Bogotá, Colômbia no mapa', modalIncludes:'metodologia e ferramentas', modalClose:'Fechar', emailLabel:'E-mail'
+      }
+    };
+    const t = dict[lang];
+
+    const bgPalette = ['#3b82f6', '#ef4444', '#22c55e', '#a855f7', '#9aa5b1', '#22d3ee', '#f59e0b', '#ec4899'];
+    const bgColor = bgPalette[(this.state.bgIndex || 0) % bgPalette.length];
+    const bgSoft = this.hexToRgba(bgColor, 0.1);
+    const bgGlow = this.hexToRgba(bgColor, 0.28);
+    const bgGrid = this.hexToRgba(bgColor, 0.2);
+    const bgRing = this.hexToRgba(bgColor, 0.4);
+    const bgSweep = this.hexToRgba(bgColor, 0.45);
+    const bgPanel = 'linear-gradient(135deg, ' + this.hexToRgba(bgColor, 0.14) + ', #0d1117d9 55%, ' + this.hexToRgba(bgColor, 0.08) + ')';
+
+    const gray = '#8d97a6';
+    const prompt = [{ t:'adrian@drbsec', c: gray }, { t:':~$ ', c: gray }];
+    const termSegs = []
+      .concat(prompt, [{ t:'whoami\n', c:'#e5e7eb' }, { t: t.termWhoami + '\n\n', c: bgColor }])
+      .concat(prompt, [{ t:'cat experiencia.txt\n', c:'#e5e7eb' }, { t: t.termExp + '\nOSCP · CWES · PNPT · CRTP · CRTA · eWPTX · eCPPT · eJPT · CEH\n' + t.termAbout, c: bgColor }]);
+    this._termFullLen = termSegs.reduce((n, sg) => n + sg.t.length, 0);
+    let remain = Math.min(this.state.termTyped || 0, this._termFullLen);
+    const termPieces = [];
+    for (const sg of termSegs) {
+      if (remain <= 0) break;
+      const take = sg.t.slice(0, remain);
+      termPieces.push({ t: take, c: sg.c });
+      remain -= take.length;
+    }
+
+    const TROPHY = 'M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-1.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98 1.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z';
+    const certsBase = [
+      {acr:'OSCP', name:'Offensive Security Certified Professional', icon:TROPHY},
+      {acr:'CWES', name:'Certified Web Exploitation Specialist', icon:TROPHY},
+      {acr:'PNPT', name:'Practical Network Penetration Tester', icon:TROPHY},
+      {acr:'CRTP', name:'Certified Red Team Professional', icon:TROPHY},
+      {acr:'CRTA', name:'Certified Red Team Analyst', icon:TROPHY},
+      {acr:'eWPTX', name:'Web Application Penetration Tester eXtreme', icon:TROPHY},
+      {acr:'eCPPT', name:'eLearnSecurity Certified Professional Penetration Tester', icon:TROPHY},
+      {acr:'eJPT', name:'eLearnSecurity Junior Penetration Tester', icon:TROPHY},
+      {acr:'CEH Master', name:'Certified Ethical Hacker Master', icon:TROPHY},
+      {acr:'CEH Practical', name:'Certified Ethical Hacker (Practical)', icon:TROPHY},
+      {acr:'CEH', name:'Certified Ethical Hacker', icon:TROPHY},
+      {acr:'CPTE', name:'Certified Penetration Testing Engineer', icon:TROPHY}
+    ];
+    const certs = certsBase.map((c, i) => {
+      const key = 'cert' + i;
+      return { ...c, transformStyle: this.tiltStyle(key, bgColor), onMove: (e) => this.setTilt(key, e), onLeave: () => this.clearTilt(key), onOpen: () => this.setState({ selectedCert: i }) };
+    });
+
+    const serviceIcons = [
+      'M4 17 10 11 4 5M12 19h8',
+      'M12 9v4m0 4h.01M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
+      'M16 9v6a5 5 0 0 1 -10 0v-4l3 3M16 7m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 5v-2',
+      'M21 3v5l-11 9l-4 4l-3 -3l4 -4l9 -11zM5 13l6 6M14.32 17.32l3.68 3.68l3 -3l-3.365 -3.365M10 5.5l-2 -2.5h-5v5l3 2.5',
+      'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z',
+      'M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18'
+    ];
+const servicesText = {
+  "es": [
+    {
+      "title": "Pentesting",
+      "desc": "Evaluaciones de seguridad ofensiva en sistemas internos, externos y aplicaciones móviles.",
+      "longDesc": "Evaluación práctica de la seguridad de aplicaciones web, APIs, infraestructura interna y externa, y aplicaciones móviles, siguiendo metodologías reconocidas como PTES y OWASP. El alcance y la profundidad de las pruebas se ajustan según la criticidad del activo evaluado.",
+      "phases": [
+        {
+          "n": 1,
+          "title": "Reconocimiento y descubrimiento",
+          "desc": "Mapeo de la superficie de ataque: subdominios, rangos de IP, tecnologías expuestas y empleados visibles en fuentes públicas. Herramientas: Amass, Subfinder, theHarvester, Shodan."
+        },
+        {
+          "n": 2,
+          "title": "Análisis de puertos y servicios",
+          "desc": "Identificación de servicios activos y versiones expuestas en cada host del alcance. Herramientas: Nmap, Rustscan, Masscan."
+        },
+        {
+          "n": 3,
+          "title": "Identificación de vulnerabilidades",
+          "desc": "Correlación de versiones y configuraciones contra vulnerabilidades conocidas, junto con pruebas manuales sobre la lógica de negocio. Herramientas: Nessus, Burp Suite Professional, Nuclei, Nikto."
+        },
+        {
+          "n": 4,
+          "title": "Explotación",
+          "desc": "Validación práctica de cada hallazgo mediante una prueba de concepto controlada, sin afectar la disponibilidad del servicio. Herramientas: Metasploit Framework, sqlmap, scripts de explotación propios."
+        },
+        {
+          "n": 5,
+          "title": "Elevación de privilegios",
+          "desc": "Búsqueda de rutas para pasar de un acceso limitado a control total del sistema comprometido. Herramientas: LinPEAS, WinPEAS, PowerUp, GTFOBins."
+        },
+        {
+          "n": 6,
+          "title": "Movimientos laterales",
+          "desc": "Uso del acceso obtenido para alcanzar otros sistemas dentro de la red, incluyendo ataques sobre Active Directory cuando aplica. Herramientas: BloodHound, NetExec, Impacket, Mimikatz."
+        },
+        {
+          "n": 7,
+          "title": "Análisis de la información",
+          "desc": "Consolidación de los hallazgos, descarte de falsos positivos y evaluación del riesgo real que cada uno representa para el negocio."
+        },
+        {
+          "n": 8,
+          "title": "Redacción de informes",
+          "desc": "Informe ejecutivo para la dirección y un informe técnico con evidencia, identificadores de hallazgo estructurados, puntuación CVSS 3.1, referencias CWE y recomendaciones de remediación priorizadas."
+        }
+      ]
+    },
+    {
+      "title": "Gestión de vulnerabilidades",
+      "desc": "Identificación, priorización y seguimiento de vulnerabilidades mediante escaneos periódicos.",
+      "longDesc": "Programa recurrente de identificación, priorización y seguimiento de vulnerabilidades en la superficie expuesta de la organización, con verificación de cierre y métricas de reducción de riesgo a lo largo del tiempo.",
+      "phases": [
+        {
+          "n": 1,
+          "title": "Descubrimiento de activos",
+          "desc": "Inventario continuo de servidores, endpoints, contenedores y aplicaciones web, como base de cualquier programa serio de gestión de vulnerabilidades."
+        },
+        {
+          "n": 2,
+          "title": "Escaneo",
+          "desc": "Escaneos periódicos programados con plataformas comerciales como Tenable One (Tenable.io / Nessus), Vicarius vRx, Qualys VMDR o Rapid7 InsightVM, según la herramienta con la que ya cuente el cliente, complementados con herramientas de código abierto como Nuclei y OpenVAS (Greenbone) para infraestructura, y Trivy y OWASP ZAP para contenedores y aplicaciones web."
+        },
+        {
+          "n": 3,
+          "title": "Priorización basada en riesgo",
+          "desc": "Cada hallazgo se clasifica por severidad CVSS, probabilidad real de explotación (EPSS) y criticidad del activo para el negocio, en lugar de tratarlos todos por igual."
+        },
+        {
+          "n": 4,
+          "title": "Remediación",
+          "desc": "Coordinación con los equipos de TI para aplicar parches, cambios de configuración o controles compensatorios, con plazos definidos según la severidad de cada hallazgo."
+        },
+        {
+          "n": 5,
+          "title": "Verificación de cierre",
+          "desc": "Reescaneo de cada hallazgo para confirmar que fue remediado correctamente antes de cerrarlo en el tablero de seguimiento."
+        },
+        {
+          "n": 6,
+          "title": "Reporte",
+          "desc": "Tablero de seguimiento de remediación y reporte ejecutivo y técnico con la tendencia de exposición de la organización en el tiempo."
+        }
+      ]
+    },
+    {
+      "title": "Ingeniería social",
+      "desc": "Simulaciones de phishing y smishing para medir el nivel de concienciación en seguridad del personal.",
+      "longDesc": "Campañas controladas de phishing por correo electrónico y smishing por SMS dirigidas al personal de la organización, ejecutadas bajo autorización escrita y alcance acordado, con el fin de medir el nivel real de concienciación frente a ataques de ingeniería social y fortalecer la cultura de seguridad.",
+      "phases": [
+        {
+          "n": 1,
+          "title": "Alcance y autorización",
+          "desc": "Firma de una carta de autorización (reglas de enfrentamiento) que define objetivos, grupos de usuarios, tipos de pretexto permitidos y límites de la campaña antes de iniciar cualquier actividad."
+        },
+        {
+          "n": 2,
+          "title": "Reconocimiento de objetivos",
+          "desc": "Recolección de información pública sobre la organización y su personal: estructura de correo, tecnologías de filtrado y presencia en redes profesionales. Herramientas: theHarvester, Hunter.io, LinkedIn."
+        },
+        {
+          "n": 3,
+          "title": "Infraestructura de campaña",
+          "desc": "Aprovisionamiento de un VPS en la nube dedicado a la campaña, con un dominio propio y registros SPF, DKIM y DMARC configurados para que el correo se entregue de forma confiable durante la prueba."
+        },
+        {
+          "n": 4,
+          "title": "Servidor de correo",
+          "desc": "Configuración de un servidor SMTP propio (Postfix o similar) para el envío controlado de los correos de la campaña."
+        },
+        {
+          "n": 5,
+          "title": "Plataforma de phishing",
+          "desc": "Despliegue de Gophish como plataforma de gestión de la campaña, junto con un proxy inverso (como Evilginx2) en los escenarios donde el alcance autoriza capturar sesiones activas además de credenciales."
+        },
+        {
+          "n": 6,
+          "title": "Pretexting y landing page",
+          "desc": "Redacción de un pretexto creíble y acorde al contexto real de la organización, y construcción de una landing page que imita el flujo de inicio de sesión corporativo del cliente."
+        },
+        {
+          "n": 7,
+          "title": "Ejecución y monitoreo",
+          "desc": "Envío de la campaña y seguimiento en tiempo real de tasas de apertura, clic, envío de credenciales y reportes de los usuarios que detectaron el intento."
+        },
+        {
+          "n": 8,
+          "title": "Informe y plan de concienciación",
+          "desc": "Informe con resultados por área o grupo, y recomendaciones de capacitación dirigida a los perfiles con mayor exposición."
+        }
+      ]
+    },
+    {
+      "title": "Red Team",
+      "desc": "Simulación de ataques dirigidos con consentimiento del cliente para evaluar capacidad de detección y respuesta.",
+      "longDesc": "Simulación de un adversario real contra la organización, con objetivos y reglas de enfrentamiento acordadas, enfocada en medir la capacidad de detección y respuesta del equipo defensivo ante un ataque dirigido y sostenido en el tiempo.",
+      "phases": [
+        {
+          "n": 1,
+          "title": "Definición de objetivos",
+          "desc": "Acuerdo de objetivos concretos, alcance, ventana de tiempo y reglas de enfrentamiento con el cliente, incluyendo qué tan agresivas pueden ser las técnicas usadas."
+        },
+        {
+          "n": 2,
+          "title": "Reconocimiento y enumeración",
+          "desc": "Reconocimiento externo y de fuentes abiertas, enumeración de usuarios del sistema y, en entornos híbridos, enumeración de Azure / Entra ID con herramientas como AzureHound y ROADtools."
+        },
+        {
+          "n": 3,
+          "title": "Acceso inicial",
+          "desc": "Construcción de un escenario de spear phishing dirigido a un número reducido de usuarios clave, con un pretexto personalizado según la inteligencia recolectada."
+        },
+        {
+          "n": 4,
+          "title": "Mando y control",
+          "desc": "Gestión de los implantes comprometidos mediante un framework de C2 como Adaptix C2 o Sliver, priorizando canales de comunicación y patrones de tráfico que reduzcan la huella detectable."
+        },
+        {
+          "n": 5,
+          "title": "Movimiento lateral con OPSEC",
+          "desc": "Desplazamiento entre sistemas y escalada de privilegios minimizando el ruido generado: técnicas living-off-the-land, evasión de EDR/AV y limpieza de artefactos."
+        },
+        {
+          "n": 6,
+          "title": "Persistencia y logro del objetivo",
+          "desc": "Establecimiento de persistencia cuando el alcance lo permite, hasta alcanzar el objetivo acordado con el cliente."
+        },
+        {
+          "n": 7,
+          "title": "Informe conjunto",
+          "desc": "Cronología técnica del ataque, correlacionada con lo que el equipo defensivo detectó o no detectó, y recomendaciones para cerrar las brechas de visibilidad, en una sesión conjunta tipo purple team."
+        }
+      ]
+    },
+    {
+      "title": "Hacking con IA",
+      "desc": "Uso de IA en pruebas ofensivas y evaluación de la seguridad de sistemas que incorporan IA.",
+      "longDesc": "Aplicación de inteligencia artificial para acelerar tareas de seguridad ofensiva, y pruebas de seguridad sobre aplicaciones que integran modelos de lenguaje, chatbots y agentes, con foco en riesgos reales para la organización.",
+      "phases": [
+        {
+          "n": 1,
+          "title": "Agentes de IA especializados",
+          "desc": "Creación de agentes de IA orientados a tareas puntuales del pentesting (reconocimiento, correlación de hallazgos, borradores de informe), que trabajan junto al consultor en lugar de reemplazar su criterio."
+        },
+        {
+          "n": 2,
+          "title": "Plataformas de pentesting asistido por IA",
+          "desc": "Uso de plataformas que optimizan los tiempos de ejecución del pentesting: Pentera para pruebas automatizadas y continuas de validación de exposición, y herramientas con agentes autónomos como Strix y Artex, que apoyan el reconocimiento, la explotación y la validación de hallazgos mediante pruebas de concepto reales, siempre bajo supervisión del consultor."
+        },
+        {
+          "n": 3,
+          "title": "Seguridad de sistemas con IA",
+          "desc": "Evaluación de chatbots, asistentes y flujos de agentes propios de la organización, incluyendo prompt injection, fuga de información a través del contexto y abuso de herramientas conectadas al modelo."
+        },
+        {
+          "n": 4,
+          "title": "Recomendaciones de uso seguro",
+          "desc": "Entrega de recomendaciones concretas para el uso seguro de IA dentro de la organización, cuando los hallazgos de la evaluación lo justifican."
+        }
+      ]
+    },
+    {
+      "title": "Experiencia como contractor",
+      "desc": "Proyectos de seguridad ofensiva ejecutados como contratista para clientes de distintos sectores y países.",
+      "longDesc": "Experiencia trabajando como contractor en proyectos de seguridad ofensiva para compañías de Estados Unidos y Puerto Rico, con alcances, reglas de enfrentamiento y entregables definidos con cada cliente, y coordinación directa con sus equipos técnicos.",
+      "phases": [
+        {
+          "n": 1,
+          "title": "Pentesting web y de APIs",
+          "desc": "Evaluaciones de seguridad ofensiva sobre aplicaciones web y APIs para clientes bajo contrato directo."
+        },
+        {
+          "n": 2,
+          "title": "Seguridad en la nube",
+          "desc": "Evaluaciones de seguridad en entornos cloud de los clientes."
+        },
+        {
+          "n": 3,
+          "title": "Spear phishing",
+          "desc": "Campañas de spear phishing dirigidas, ejecutadas bajo autorización y alcance definidos por el cliente."
+        },
+        {
+          "n": 4,
+          "title": "Entregables bilingües",
+          "desc": "Informes técnicos y ejecutivos entregados en inglés o español según el idioma de trabajo del cliente."
+        }
+      ]
+    }
+  ],
+  "en": [
+    {
+      "title": "Pentesting",
+      "desc": "Offensive security assessments on internal, external and mobile systems.",
+      "longDesc": "Hands-on security assessment of web applications, APIs, internal and external infrastructure, and mobile apps, following recognized methodologies such as PTES and OWASP. Scope and depth are adjusted to the criticality of the asset being tested.",
+      "phases": [
+        {
+          "n": 1,
+          "title": "Reconnaissance and discovery",
+          "desc": "Mapping the attack surface: subdomains, IP ranges, exposed technologies and employees visible in public sources. Tools: Amass, Subfinder, theHarvester, Shodan."
+        },
+        {
+          "n": 2,
+          "title": "Port and service analysis",
+          "desc": "Identifying live services and exposed versions on each host in scope. Tools: Nmap, Rustscan, Masscan."
+        },
+        {
+          "n": 3,
+          "title": "Vulnerability identification",
+          "desc": "Correlating versions and configurations against known vulnerabilities, combined with manual testing of business logic. Tools: Nessus, Burp Suite Professional, Nuclei, Nikto."
+        },
+        {
+          "n": 4,
+          "title": "Exploitation",
+          "desc": "Hands-on validation of each finding through a controlled proof of concept, without affecting service availability. Tools: Metasploit Framework, sqlmap, custom exploitation scripts."
+        },
+        {
+          "n": 5,
+          "title": "Privilege escalation",
+          "desc": "Finding paths from limited access to full control of the compromised system. Tools: LinPEAS, WinPEAS, PowerUp, GTFOBins."
+        },
+        {
+          "n": 6,
+          "title": "Lateral movement",
+          "desc": "Using the access gained to reach other systems on the network, including Active Directory attacks when applicable. Tools: BloodHound, NetExec, Impacket, Mimikatz."
+        },
+        {
+          "n": 7,
+          "title": "Information analysis",
+          "desc": "Consolidating findings, discarding false positives and assessing the real business risk each one represents."
+        },
+        {
+          "n": 8,
+          "title": "Report writing",
+          "desc": "Executive report for leadership and a technical report with evidence, structured finding identifiers, CVSS 3.1 scoring, CWE references and prioritized remediation recommendations."
+        }
+      ]
+    },
+    {
+      "title": "Vulnerability management",
+      "desc": "Identification, prioritization and tracking of vulnerabilities through periodic scans.",
+      "longDesc": "Recurring program to identify, prioritize and track vulnerabilities across the organization's exposed surface, with closure verification and risk-reduction metrics over time.",
+      "phases": [
+        {
+          "n": 1,
+          "title": "Asset discovery",
+          "desc": "Continuous inventory of servers, endpoints, containers and web applications, as the foundation of any serious vulnerability management program."
+        },
+        {
+          "n": 2,
+          "title": "Scanning",
+          "desc": "Scheduled periodic scans using commercial platforms such as Tenable One (Tenable.io / Nessus), Vicarius vRx, Qualys VMDR or Rapid7 InsightVM, depending on what the client already uses, complemented by open source tools such as Nuclei and OpenVAS (Greenbone) for infrastructure, and Trivy and OWASP ZAP for containers and web applications."
+        },
+        {
+          "n": 3,
+          "title": "Risk-based prioritization",
+          "desc": "Each finding is classified by CVSS severity, real-world exploit probability (EPSS) and the asset's business criticality, instead of treating every finding the same way."
+        },
+        {
+          "n": 4,
+          "title": "Remediation",
+          "desc": "Coordination with IT teams to apply patches, configuration changes or compensating controls, with deadlines set according to each finding's severity."
+        },
+        {
+          "n": 5,
+          "title": "Closure verification",
+          "desc": "Rescanning each finding to confirm it was properly remediated before closing it on the tracking board."
+        },
+        {
+          "n": 6,
+          "title": "Reporting",
+          "desc": "Remediation tracking dashboard plus an executive and technical report showing the organization's exposure trend over time."
+        }
+      ]
+    },
+    {
+      "title": "Social engineering",
+      "desc": "Phishing and smishing simulations to measure staff security awareness.",
+      "longDesc": "Controlled phishing (email) and smishing (SMS) campaigns targeting an organization's staff, run under written authorization and an agreed scope, designed to measure real awareness levels against social engineering attacks and strengthen the security culture.",
+      "phases": [
+        {
+          "n": 1,
+          "title": "Scope and authorization",
+          "desc": "Signing an authorization letter (rules of engagement) that defines objectives, target user groups, permitted pretext types and campaign limits before any activity begins."
+        },
+        {
+          "n": 2,
+          "title": "Target reconnaissance",
+          "desc": "Gathering public information about the organization and its staff: email structure, filtering technologies and professional network presence. Tools: theHarvester, Hunter.io, LinkedIn."
+        },
+        {
+          "n": 3,
+          "title": "Campaign infrastructure",
+          "desc": "Provisioning a cloud VPS dedicated to the campaign, with its own domain and SPF, DKIM and DMARC records configured so mail is delivered reliably during the test."
+        },
+        {
+          "n": 4,
+          "title": "Mail server",
+          "desc": "Configuring a dedicated SMTP server (Postfix or similar) for the controlled delivery of the campaign's emails."
+        },
+        {
+          "n": 5,
+          "title": "Phishing platform",
+          "desc": "Deploying Gophish as the campaign management platform, together with a reverse proxy (such as Evilginx2) in scenarios where the scope authorizes capturing active sessions in addition to credentials."
+        },
+        {
+          "n": 6,
+          "title": "Pretexting and landing page",
+          "desc": "Writing a credible pretext tailored to the organization's real context, and building a landing page that mimics the client's corporate login flow."
+        },
+        {
+          "n": 7,
+          "title": "Execution and monitoring",
+          "desc": "Sending the campaign and tracking open, click and credential-submission rates in real time, along with reports from users who detected the attempt."
+        },
+        {
+          "n": 8,
+          "title": "Report and awareness plan",
+          "desc": "Report with results broken down by area or group, and targeted training recommendations for the profiles with the highest exposure."
+        }
+      ]
+    },
+    {
+      "title": "Red Team",
+      "desc": "Simulated, client-authorized targeted attacks to assess detection and response capability.",
+      "longDesc": "Simulation of a real adversary against the organization, with agreed objectives and rules of engagement, focused on measuring the defensive team's detection and response capability against a targeted, sustained attack.",
+      "phases": [
+        {
+          "n": 1,
+          "title": "Defining objectives",
+          "desc": "Agreeing on concrete objectives, scope, time window and rules of engagement with the client, including how aggressive the techniques used may be."
+        },
+        {
+          "n": 2,
+          "title": "Reconnaissance and enumeration",
+          "desc": "External and open-source reconnaissance, system user enumeration, and in hybrid environments, Azure / Entra ID enumeration with tools such as AzureHound and ROADtools."
+        },
+        {
+          "n": 3,
+          "title": "Initial access",
+          "desc": "Building a spear phishing scenario aimed at a small number of key users, with a pretext tailored to the gathered intelligence."
+        },
+        {
+          "n": 4,
+          "title": "Command and control",
+          "desc": "Managing compromised implants through a C2 framework such as Adaptix C2 or Sliver, prioritizing communication channels and traffic patterns that reduce the detectable footprint."
+        },
+        {
+          "n": 5,
+          "title": "Lateral movement with OPSEC",
+          "desc": "Moving between systems and escalating privileges while minimizing the noise generated: living-off-the-land techniques, EDR/AV evasion and artifact cleanup."
+        },
+        {
+          "n": 6,
+          "title": "Persistence and objective completion",
+          "desc": "Establishing persistence where the scope allows it, until reaching the objective agreed with the client."
+        },
+        {
+          "n": 7,
+          "title": "Joint report",
+          "desc": "Technical timeline of the attack, correlated with what the defensive team did or did not detect, and recommendations to close visibility gaps, in a joint purple-team-style session."
+        }
+      ]
+    },
+    {
+      "title": "AI hacking",
+      "desc": "Using AI in offensive testing and assessing the security of systems that embed AI.",
+      "longDesc": "Applying artificial intelligence to speed up offensive security tasks, and security testing of applications that integrate language models, chatbots and agents, focused on real risks for the organization.",
+      "phases": [
+        {
+          "n": 1,
+          "title": "Specialized AI agents",
+          "desc": "Building AI agents aimed at specific pentesting tasks (reconnaissance, correlating findings, report drafting) that work alongside the consultant instead of replacing their judgment."
+        },
+        {
+          "n": 2,
+          "title": "AI-assisted pentesting platforms",
+          "desc": "Using platforms that optimize pentesting execution times: Pentera for automated, continuous exposure-validation testing, and autonomous-agent tools such as Strix and Artex, which support reconnaissance, exploitation and finding validation through real proofs of concept, always under the consultant's supervision."
+        },
+        {
+          "n": 3,
+          "title": "Security of AI-powered systems",
+          "desc": "Assessing the organization's own chatbots, assistants and agent workflows, including prompt injection, context-based information leakage and abuse of tools connected to the model."
+        },
+        {
+          "n": 4,
+          "title": "Secure-use recommendations",
+          "desc": "Delivering concrete recommendations for the secure use of AI within the organization, when the assessment's findings warrant it."
+        }
+      ]
+    },
+    {
+      "title": "Contractor experience",
+      "desc": "Offensive security projects delivered as a contractor for clients across sectors and countries.",
+      "longDesc": "Experience working as a contractor on offensive security projects for companies in the United States and Puerto Rico, with scope, rules of engagement and deliverables defined with each client, and direct coordination with their technical teams.",
+      "phases": [
+        {
+          "n": 1,
+          "title": "Web and API pentesting",
+          "desc": "Offensive security assessments of web applications and APIs for clients under direct contract."
+        },
+        {
+          "n": 2,
+          "title": "Cloud security",
+          "desc": "Security assessments of clients' cloud environments."
+        },
+        {
+          "n": 3,
+          "title": "Spear phishing",
+          "desc": "Targeted spear phishing campaigns, run under authorization and scope defined by the client."
+        },
+        {
+          "n": 4,
+          "title": "Bilingual deliverables",
+          "desc": "Technical and executive reports delivered in English or Spanish depending on the client's working language."
+        }
+      ]
+    }
+  ],
+  "pt": [
+    {
+      "title": "Pentest",
+      "desc": "Avaliações de segurança ofensiva em sistemas internos, externos e aplicativos móveis.",
+      "longDesc": "Avaliação prática da segurança de aplicações web, APIs, infraestrutura interna e externa, e aplicativos móveis, seguindo metodologias reconhecidas como PTES e OWASP. O alcance e a profundidade dos testes se ajustam à criticidade do ativo avaliado.",
+      "phases": [
+        {
+          "n": 1,
+          "title": "Reconhecimento e descoberta",
+          "desc": "Mapeamento da superfície de ataque: subdomínios, faixas de IP, tecnologias expostas e colaboradores visíveis em fontes públicas. Ferramentas: Amass, Subfinder, theHarvester, Shodan."
+        },
+        {
+          "n": 2,
+          "title": "Análise de portas e serviços",
+          "desc": "Identificação de serviços ativos e versões expostas em cada host do escopo. Ferramentas: Nmap, Rustscan, Masscan."
+        },
+        {
+          "n": 3,
+          "title": "Identificação de vulnerabilidades",
+          "desc": "Correlação de versões e configurações com vulnerabilidades conhecidas, combinada com testes manuais da lógica de negócio. Ferramentas: Nessus, Burp Suite Professional, Nuclei, Nikto."
+        },
+        {
+          "n": 4,
+          "title": "Exploração",
+          "desc": "Validação prática de cada achado por meio de uma prova de conceito controlada, sem afetar a disponibilidade do serviço. Ferramentas: Metasploit Framework, sqlmap, scripts de exploração próprios."
+        },
+        {
+          "n": 5,
+          "title": "Escalada de privilégios",
+          "desc": "Busca de caminhos para passar de um acesso limitado ao controle total do sistema comprometido. Ferramentas: LinPEAS, WinPEAS, PowerUp, GTFOBins."
+        },
+        {
+          "n": 6,
+          "title": "Movimento lateral",
+          "desc": "Uso do acesso obtido para alcançar outros sistemas na rede, incluindo ataques ao Active Directory quando aplicável. Ferramentas: BloodHound, NetExec, Impacket, Mimikatz."
+        },
+        {
+          "n": 7,
+          "title": "Análise das informações",
+          "desc": "Consolidação dos achados, descarte de falsos positivos e avaliação do risco real que cada um representa para o negócio."
+        },
+        {
+          "n": 8,
+          "title": "Elaboração de relatórios",
+          "desc": "Relatório executivo para a direção e um relatório técnico com evidências, identificadores de achado estruturados, pontuação CVSS 3.1, referências CWE e recomendações de remediação priorizadas."
+        }
+      ]
+    },
+    {
+      "title": "Gestão de vulnerabilidades",
+      "desc": "Identificação, priorização e acompanhamento de vulnerabilidades por meio de varreduras periódicas.",
+      "longDesc": "Programa recorrente de identificação, priorização e acompanhamento de vulnerabilidades na superfície exposta da organização, com verificação de encerramento e métricas de redução de risco ao longo do tempo.",
+      "phases": [
+        {
+          "n": 1,
+          "title": "Descoberta de ativos",
+          "desc": "Inventário contínuo de servidores, endpoints, contêineres e aplicações web, como base de qualquer programa sério de gestão de vulnerabilidades."
+        },
+        {
+          "n": 2,
+          "title": "Varredura",
+          "desc": "Varreduras periódicas programadas com plataformas comerciais como Tenable One (Tenable.io / Nessus), Vicarius vRx, Qualys VMDR ou Rapid7 InsightVM, conforme a ferramenta que o cliente já possua, complementadas por ferramentas de código aberto como Nuclei e OpenVAS (Greenbone) para infraestrutura, e Trivy e OWASP ZAP para contêineres e aplicações web."
+        },
+        {
+          "n": 3,
+          "title": "Priorização baseada em risco",
+          "desc": "Cada achado é classificado por severidade CVSS, probabilidade real de exploração (EPSS) e criticidade do ativo para o negócio, em vez de tratar todos da mesma forma."
+        },
+        {
+          "n": 4,
+          "title": "Remediação",
+          "desc": "Coordenação com as equipes de TI para aplicar patches, mudanças de configuração ou controles compensatórios, com prazos definidos conforme a severidade de cada achado."
+        },
+        {
+          "n": 5,
+          "title": "Verificação de encerramento",
+          "desc": "Nova varredura de cada achado para confirmar que foi corrigido corretamente antes de encerrá-lo no painel de acompanhamento."
+        },
+        {
+          "n": 6,
+          "title": "Relatório",
+          "desc": "Painel de acompanhamento de remediação e relatório executivo e técnico com a tendência de exposição da organização ao longo do tempo."
+        }
+      ]
+    },
+    {
+      "title": "Engenharia social",
+      "desc": "Simulações de phishing e smishing para medir o nível de conscientização de segurança da equipe.",
+      "longDesc": "Campanhas controladas de phishing por e-mail e smishing por SMS direcionadas à equipe da organização, executadas sob autorização escrita e escopo acordado, com o objetivo de medir o nível real de conscientização diante de ataques de engenharia social e fortalecer a cultura de segurança.",
+      "phases": [
+        {
+          "n": 1,
+          "title": "Escopo e autorização",
+          "desc": "Assinatura de uma carta de autorização (regras de engajamento) que define objetivos, grupos de usuários, tipos de pretexto permitidos e limites da campanha antes de iniciar qualquer atividade."
+        },
+        {
+          "n": 2,
+          "title": "Reconhecimento de alvos",
+          "desc": "Coleta de informações públicas sobre a organização e sua equipe: estrutura de e-mail, tecnologias de filtragem e presença em redes profissionais. Ferramentas: theHarvester, Hunter.io, LinkedIn."
+        },
+        {
+          "n": 3,
+          "title": "Infraestrutura da campanha",
+          "desc": "Provisionamento de um VPS na nuvem dedicado à campanha, com domínio próprio e registros SPF, DKIM e DMARC configurados para que o e-mail seja entregue de forma confiável durante o teste."
+        },
+        {
+          "n": 4,
+          "title": "Servidor de e-mail",
+          "desc": "Configuração de um servidor SMTP próprio (Postfix ou similar) para o envio controlado dos e-mails da campanha."
+        },
+        {
+          "n": 5,
+          "title": "Plataforma de phishing",
+          "desc": "Implantação do Gophish como plataforma de gestão da campanha, junto com um proxy reverso (como Evilginx2) nos cenários em que o escopo autoriza capturar sessões ativas além de credenciais."
+        },
+        {
+          "n": 6,
+          "title": "Pretexting e landing page",
+          "desc": "Redação de um pretexto crível e condizente com o contexto real da organização, e construção de uma landing page que imita o fluxo de login corporativo do cliente."
+        },
+        {
+          "n": 7,
+          "title": "Execução e monitoramento",
+          "desc": "Envio da campanha e acompanhamento em tempo real das taxas de abertura, clique, envio de credenciais e relatos dos usuários que detectaram a tentativa."
+        },
+        {
+          "n": 8,
+          "title": "Relatório e plano de conscientização",
+          "desc": "Relatório com resultados por área ou grupo, e recomendações de treinamento direcionado aos perfis com maior exposição."
+        }
+      ]
+    },
+    {
+      "title": "Red Team",
+      "desc": "Simulação de ataques direcionados, com consentimento do cliente, para avaliar a capacidade de detecção e resposta.",
+      "longDesc": "Simulação de um adversário real contra a organização, com objetivos e regras de engajamento acordados, voltada a medir a capacidade de detecção e resposta da equipe defensiva diante de um ataque direcionado e sustentado no tempo.",
+      "phases": [
+        {
+          "n": 1,
+          "title": "Definição de objetivos",
+          "desc": "Acordo de objetivos concretos, escopo, janela de tempo e regras de engajamento com o cliente, incluindo o quão agressivas podem ser as técnicas usadas."
+        },
+        {
+          "n": 2,
+          "title": "Reconhecimento e enumeração",
+          "desc": "Reconhecimento externo e de fontes abertas, enumeração de usuários do sistema e, em ambientes híbridos, enumeração de Azure / Entra ID com ferramentas como AzureHound e ROADtools."
+        },
+        {
+          "n": 3,
+          "title": "Acesso inicial",
+          "desc": "Construção de um cenário de spear phishing direcionado a um número reduzido de usuários-chave, com pretexto personalizado conforme a inteligência coletada."
+        },
+        {
+          "n": 4,
+          "title": "Comando e controle",
+          "desc": "Gestão dos implantes comprometidos por meio de um framework de C2 como Adaptix C2 ou Sliver, priorizando canais de comunicação e padrões de tráfego que reduzam a pegada detectável."
+        },
+        {
+          "n": 5,
+          "title": "Movimento lateral com OPSEC",
+          "desc": "Deslocamento entre sistemas e escalada de privilégios minimizando o ruído gerado: técnicas living-off-the-land, evasão de EDR/AV e limpeza de artefatos."
+        },
+        {
+          "n": 6,
+          "title": "Persistência e cumprimento do objetivo",
+          "desc": "Estabelecimento de persistência quando o escopo permite, até alcançar o objetivo acordado com o cliente."
+        },
+        {
+          "n": 7,
+          "title": "Relatório conjunto",
+          "desc": "Cronologia técnica do ataque, correlacionada com o que a equipe defensiva detectou ou não detectou, e recomendações para fechar as lacunas de visibilidade, em uma sessão conjunta no formato purple team."
+        }
+      ]
+    },
+    {
+      "title": "Hacking com IA",
+      "desc": "Uso de IA em testes ofensivos e avaliação da segurança de sistemas que incorporam IA.",
+      "longDesc": "Aplicação de inteligência artificial para acelerar tarefas de segurança ofensiva, e testes de segurança em aplicações que integram modelos de linguagem, chatbots e agentes, com foco em riscos reais para a organização.",
+      "phases": [
+        {
+          "n": 1,
+          "title": "Agentes de IA especializados",
+          "desc": "Criação de agentes de IA voltados a tarefas pontuais do pentest (reconhecimento, correlação de achados, rascunhos de relatório), que trabalham junto ao consultor em vez de substituir seu julgamento."
+        },
+        {
+          "n": 2,
+          "title": "Plataformas de pentest assistido por IA",
+          "desc": "Uso de plataformas que otimizam os tempos de execução do pentest: Pentera para testes automatizados e contínuos de validação de exposição, e ferramentas com agentes autônomos como Strix e Artex, que apoiam o reconhecimento, a exploração e a validação de achados por meio de provas de conceito reais, sempre sob supervisão do consultor."
+        },
+        {
+          "n": 3,
+          "title": "Segurança de sistemas com IA",
+          "desc": "Avaliação de chatbots, assistentes e fluxos de agentes próprios da organização, incluindo prompt injection, vazamento de informações pelo contexto e abuso de ferramentas conectadas ao modelo."
+        },
+        {
+          "n": 4,
+          "title": "Recomendações de uso seguro",
+          "desc": "Entrega de recomendações concretas para o uso seguro de IA dentro da organização, quando os achados da avaliação justificam."
+        }
+      ]
+    },
+    {
+      "title": "Experiência como contractor",
+      "desc": "Projetos de segurança ofensiva executados como contratado para clientes de diversos setores e países.",
+      "longDesc": "Experiência atuando como contractor em projetos de segurança ofensiva para empresas dos Estados Unidos e Porto Rico, com escopo, regras de engajamento e entregáveis definidos com cada cliente, e coordenação direta com suas equipes técnicas.",
+      "phases": [
+        {
+          "n": 1,
+          "title": "Pentest web e de APIs",
+          "desc": "Avaliações de segurança ofensiva de aplicações web e APIs para clientes sob contrato direto."
+        },
+        {
+          "n": 2,
+          "title": "Segurança em nuvem",
+          "desc": "Avaliações de segurança em ambientes de nuvem dos clientes."
+        },
+        {
+          "n": 3,
+          "title": "Spear phishing",
+          "desc": "Campanhas de spear phishing direcionadas, executadas sob autorização e escopo definidos pelo cliente."
+        },
+        {
+          "n": 4,
+          "title": "Entregáveis bilíngues",
+          "desc": "Relatórios técnicos e executivos entregues em inglês ou espanhol, conforme o idioma de trabalho do cliente."
+        }
+      ]
+    }
+  ]
+};
+    const servicesBase = servicesText[lang].map((s, i) => ({ ...s, icon: serviceIcons[i] }));
+    const services = servicesBase.map((s, i) => {
+      const key = 'svc' + i;
+      return { ...s, transformStyle: this.tiltStyle(key, bgColor), onMove: (e) => this.setTilt(key, e), onLeave: () => this.clearTilt(key), onOpen: () => this.setState({ selected: i, activePhase: 0 }) };
+    });
+
+    const contactIcons = [
+      'M22 2 11 13M22 2 15 22 11 13 2 9z',
+      'M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z',
+      'M2 4h20v16H2zM22 6l-10 7L2 6',
+      'M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'
+    ];
+    const contactLabels = {
+      es: ['Telegram', 'WhatsApp', t.emailLabel, 'LinkedIn'],
+      en: ['Telegram', 'WhatsApp', t.emailLabel, 'LinkedIn'],
+      pt: ['Telegram', 'WhatsApp', t.emailLabel, 'LinkedIn']
+    };
+    const contactHrefs = ['https://t.me/D4hGt0', 'https://wa.me/573176752067', 'mailto:dahiro.rubio@drbsec.com', 'https://www.linkedin.com/in/drbsec'];
+    const contactsBase = contactLabels[lang].map((label, i) => ({ label, href: contactHrefs[i], icon: contactIcons[i] }));
+    const contacts = contactsBase.map((c, i) => {
+      const key = 'contact' + i;
+      return { ...c, transformStyle: this.tiltStyle(key, bgColor), onMove: (e) => this.setTilt(key, e), onLeave: () => this.clearTilt(key) };
+    });
+
+    const matrixCols = [
+      {left:'1%', size:'12px', opacity:0.26, duration:'7.5s', delay:'0s'},
+      {left:'6%', size:'11px', opacity:0.22, duration:'9s', delay:'1.2s'},
+      {left:'11%', size:'13px', opacity:0.3, duration:'6.5s', delay:'.4s'},
+      {left:'16%', size:'11px', opacity:0.2, duration:'10s', delay:'2.1s'},
+      {left:'21%', size:'12px', opacity:0.27, duration:'8s', delay:'.9s'},
+      {left:'26%', size:'13px', opacity:0.22, duration:'7s', delay:'1.6s'},
+      {left:'31%', size:'11px', opacity:0.3, duration:'9.5s', delay:'.2s'},
+      {left:'36%', size:'12px', opacity:0.2, duration:'6.8s', delay:'2.4s'},
+      {left:'41%', size:'13px', opacity:0.28, duration:'8.6s', delay:'1.1s'},
+      {left:'46%', size:'11px', opacity:0.22, duration:'7.2s', delay:'.6s'},
+      {left:'51%', size:'12px', opacity:0.3, duration:'9.2s', delay:'1.8s'},
+      {left:'56%', size:'11px', opacity:0.2, duration:'6.2s', delay:'.3s'},
+      {left:'61%', size:'13px', opacity:0.26, duration:'10.4s', delay:'2.6s'},
+      {left:'66%', size:'10px', opacity:0.2, duration:'7.8s', delay:'3s'},
+      {left:'71%', size:'12px', opacity:0.3, duration:'8.3s', delay:'.7s'},
+      {left:'76%', size:'11px', opacity:0.22, duration:'6.6s', delay:'2.2s'},
+      {left:'81%', size:'13px', opacity:0.28, duration:'9.8s', delay:'1.4s'},
+      {left:'86%', size:'11px', opacity:0.2, duration:'7.4s', delay:'.1s'},
+      {left:'91%', size:'12px', opacity:0.27, duration:'8.9s', delay:'1.9s'},
+      {left:'96%', size:'11px', opacity:0.2, duration:'6.4s', delay:'2.8s'},
+      {left:'44%', size:'10px', opacity:0.18, duration:'11s', delay:'3.4s'},
+      {left:'63%', size:'10px', opacity:0.18, duration:'10.6s', delay:'.5s'}
+    ];
+
+    const matrixColsWide = matrixCols.map((c) => ({ ...c, cls: '' })).concat(Array.from({ length: 20 }, (_, i) => ({
+      left: (3.5 + i * 5) + '%', size: ['11px', '12px', '13px', '10px'][i % 4], opacity: [0.2, 0.24, 0.18, 0.26][i % 4],
+      duration: (6.5 + ((i * 7) % 9) * 0.5) + 's', delay: (((i * 13) % 30) / 10) + 's', cls: 'mx-extra'
+    })));
+
+    const nameLetters = (t.heroTitle || '').split('').map((c) => ({ c: c === ' ' ? ' ' : c }));
+
+    const hoverOpacity = this.state.hovering ? 1 : 0;
+    const spotlightBg = 'radial-gradient(260px circle at ' + this.state.mouseX + '% ' + this.state.mouseY + '%, ' + bgGlow + ', transparent 70%)';
+    const trail = this.state.trail || [];
+
+    const heroContact = { transformStyle: this.tiltStyle('heroContact', bgColor), onMove: (e) => this.setTilt('heroContact', e), onLeave: () => this.clearTilt('heroContact') };
+    const heroCerts = { transformStyle: this.tiltStyle('heroCerts', bgColor), onMove: (e) => this.setTilt('heroCerts', e), onLeave: () => this.clearTilt('heroCerts') };
+
+    const selected = this.state.selected;
+    const modalOpen = selected !== null && selected !== undefined;
+    const modalService = modalOpen ? services[selected] : { icon:'', title:'', longDesc:'', phases:[] };
+    const serviceTools = [
+      [['Amass','Subfinder','theHarvester','Shodan'],['Nmap','Rustscan','Masscan'],['Nessus','Burp Suite Pro','Nuclei','Nikto'],['Metasploit','sqlmap'],['LinPEAS','WinPEAS','PowerUp','GTFOBins'],['BloodHound','NetExec','Impacket','Mimikatz'],[],[]],
+      [[],['Tenable One','Vicarius vRx','Qualys VMDR','Rapid7 InsightVM','Nuclei','OpenVAS','Trivy','OWASP ZAP'],['CVSS','EPSS'],[],[],[]],
+      [[],['theHarvester','Hunter.io','LinkedIn'],['VPS','SPF','DKIM','DMARC'],['Postfix'],['Gophish','Evilginx2'],[],[],[]],
+      [[],['AzureHound','ROADtools'],[],['Adaptix C2','Sliver'],[],[],[]],
+      [[],['Pentera','Strix','Artex'],[],[]],
+      [[],[],[],[]]
+    ];
+    const phaseTotal = modalService.phases.length;
+    const activePhase = Math.min(this.state.activePhase || 0, Math.max(phaseTotal - 1, 0));
+    const accentSoft = this.hexToRgba(accent, 0.14);
+    const accentGlow = this.hexToRgba(accent, 0.45);
+    const modalPhases = modalService.phases.map((ph, i) => {
+      const tools = (((serviceTools[selected] || [])[i]) || []).map((tn) => ({ t: tn }));
+      const desc = tools.length ? ph.desc.replace(/\s*(Herramientas|Tools|Ferramentas):.*$/, '') : ph.desc;
+      const isActive = i === activePhase;
+      const done = i < activePhase;
+      const dotBase = 'flex-shrink:0;width:24px;height:24px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-family:\'JetBrains Mono\',monospace;font-size:11px;font-weight:700;--pc:' + accentGlow + ';';
+      const dotStyle = dotBase + (isActive
+        ? 'background:' + accent + ';border:1px solid ' + accent + ';color:#06120d;animation:phpulse 1.8s ease-out infinite;'
+        : done
+          ? 'background:' + accentSoft + ';border:1px solid ' + accent + ';color:' + accent + ';'
+          : 'background:#0a0e0f;border:1px solid #2b3646;color:#6b7280;');
+      return {
+        ...ph, desc, tools, i, hasTools: tools.length > 0,
+        n: ph.n != null ? ph.n : i + 1,
+        dotStyle,
+        segStyle: 'flex:1 1 4px;min-width:4px;height:2px;border-radius:2px;transform-origin:left;animation:phdrawx .5s ease both;animation-delay:' + (i * 70) + 'ms;background:' + (i <= activePhase ? accent : '#243146') + ';transition:background .3s ease;',
+        rowStyle: 'display:flex;gap:14px;animation:phin .45s ease both;animation-delay:' + (i * 70) + 'ms;',
+        lineStyle: i === phaseTotal - 1
+          ? 'flex:1;width:2px;'
+          : 'flex:1;width:2px;min-height:14px;margin:4px 0;border-radius:2px;transform-origin:top;animation:phdraw .5s ease both;animation-delay:' + (i * 70 + 120) + 'ms;background:' + (done ? accent : '#243146') + ';transition:background .3s ease;',
+        titleStyle: 'text-align:left;font-size:14.5px;font-weight:600;line-height:1.4;padding:3px 0;color:' + (isActive ? '#f3f4f6' : '#aab2bf') + ';transition:color .2s ease;',
+        chipStyle: 'display:inline-block;margin:6px 6px 0 0;padding:3px 9px;border-radius:999px;font-family:\'JetBrains Mono\',monospace;font-size:11px;line-height:1.4;background:#0a0e0f;border:1px solid ' + (isActive ? accent : '#243146') + ';color:' + (isActive ? accent : '#8b93a1') + ';transition:border-color .25s ease,color .25s ease;',
+        descWrapStyle: 'display:grid;grid-template-rows:' + (isActive ? '1fr' : '0fr') + ';opacity:' + (isActive ? 1 : 0) + ';transition:grid-template-rows .35s ease,opacity .3s ease;',
+        onSelect: () => this.selectPhase(i)
+      };
+    });
+    const phaseCounterText = {
+      es: 'Fase ' + (activePhase + 1) + ' de ' + phaseTotal + ' · toca una fase para ver el detalle',
+      en: 'Phase ' + (activePhase + 1) + ' of ' + phaseTotal + ' · tap a phase to see the details',
+      pt: 'Fase ' + (activePhase + 1) + ' de ' + phaseTotal + ' · toque em uma fase para ver o detalhe'
+    };
+    const phaseCounter = phaseTotal ? phaseCounterText[lang] : '';
+
+    const certInfoAll = {
+  "OSCP": {
+    "id": "OS-101-018176",
+    "idLabel": "Student ID",
+    "url": "https://www.offsec.com/courses/pen-200/",
+    "issuer": "OffSec",
+    "es": {
+      "desc": "Certificación práctica de OffSec que valida la capacidad de identificar vulnerabilidades, explotar sistemas y escalar privilegios de forma ética sobre sistemas reales de laboratorio. Se obtiene tras el curso PEN-200 (más de 20 módulos y unas 321 horas de contenido).",
+      "awarded": "30 nov 2019",
+      "validity": "De por vida",
+      "format": "Examen supervisado (proctored) de 24 horas por un empleado de OffSec a través de una VPN privada: 3 máquinas independientes, calificadas por acceso inicial y escalada de privilegios, más un conjunto de Active Directory con 3 máquinas que simula una brecha. Se complementa con la entrega de un informe.",
+      "bullets": [
+        {
+          "t": "Enumeración, recolección de información y escaneo de vulnerabilidades"
+        },
+        {
+          "t": "Ataques web y del lado del cliente: XSS, inyección de comandos, directory traversal, subida de archivos, inyección SQL"
+        },
+        {
+          "t": "Ataques de contraseñas y evasión de antivirus"
+        },
+        {
+          "t": "Escalada de privilegios en Windows y Linux"
+        },
+        {
+          "t": "Movimiento lateral, pivoting y tunelización"
+        },
+        {
+          "t": "Ataques de autenticación en Active Directory"
+        },
+        {
+          "t": "Enumeración y ataques sobre AWS"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Enumerar objetivos y evaluar vulnerabilidades"
+        },
+        {
+          "t": "Explotar aplicaciones web y clases comunes de vulnerabilidades"
+        },
+        {
+          "t": "Escalar privilegios y moverse lateralmente en redes"
+        },
+        {
+          "t": "Atacar entornos Active Directory y AWS"
+        },
+        {
+          "t": "Usar las herramientas estándar del pentesting (Nmap, Metasploit, Burp Suite, Hydra, sqlmap)"
+        },
+        {
+          "t": "Reunir evidencia como prueba del trabajo realizado"
+        }
+      ]
+    },
+    "en": {
+      "desc": "OffSec hands-on certification validating the ability to ethically identify vulnerabilities, exploit systems and escalate privileges on live lab systems. It is earned after the PEN-200 course (20+ modules and about 321 hours of content).",
+      "awarded": "Nov 30, 2019",
+      "validity": "Lifetime",
+      "format": "24-hour exam proctored by an OffSec employee over a private VPN: 3 standalone machines, graded on initial access and privilege escalation, plus an Active Directory set of 3 machines simulating a breach. It is complemented by a report submission.",
+      "bullets": [
+        {
+          "t": "Enumeration, information gathering and vulnerability scanning"
+        },
+        {
+          "t": "Web and client-side attacks: XSS, command injection, directory traversal, file uploads, SQL injection"
+        },
+        {
+          "t": "Password attacks and antivirus evasion"
+        },
+        {
+          "t": "Windows and Linux privilege escalation"
+        },
+        {
+          "t": "Lateral movement, pivoting and tunneling"
+        },
+        {
+          "t": "Active Directory authentication attacks"
+        },
+        {
+          "t": "AWS enumeration and attacks"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Enumerate targets and assess vulnerabilities"
+        },
+        {
+          "t": "Exploit web applications and common vulnerability classes"
+        },
+        {
+          "t": "Escalate privileges and move laterally across networks"
+        },
+        {
+          "t": "Attack Active Directory and AWS environments"
+        },
+        {
+          "t": "Use the standard pentesting toolset (Nmap, Metasploit, Burp Suite, Hydra, sqlmap)"
+        },
+        {
+          "t": "Gather evidence as proof of work"
+        }
+      ]
+    },
+    "pt": {
+      "desc": "Certificação prática da OffSec que valida a capacidade de identificar vulnerabilidades, explorar sistemas e escalar privilégios de forma ética em sistemas reais de laboratório. É obtida após o curso PEN-200 (mais de 20 módulos e cerca de 321 horas de conteúdo).",
+      "awarded": "30 nov 2019",
+      "validity": "Vitalícia",
+      "format": "Exame supervisionado (proctored) de 24 horas por um funcionário da OffSec via VPN privada: 3 máquinas independentes, avaliadas por acesso inicial e escalada de privilégios, mais um conjunto de Active Directory com 3 máquinas que simula uma invasão. É complementado pela entrega de um relatório.",
+      "bullets": [
+        {
+          "t": "Enumeração, coleta de informações e varredura de vulnerabilidades"
+        },
+        {
+          "t": "Ataques web e do lado do cliente: XSS, injeção de comandos, directory traversal, upload de arquivos, injeção SQL"
+        },
+        {
+          "t": "Ataques de senhas e evasão de antivírus"
+        },
+        {
+          "t": "Escalada de privilégios em Windows e Linux"
+        },
+        {
+          "t": "Movimento lateral, pivoting e tunelamento"
+        },
+        {
+          "t": "Ataques de autenticação no Active Directory"
+        },
+        {
+          "t": "Enumeração e ataques em AWS"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Enumerar alvos e avaliar vulnerabilidades"
+        },
+        {
+          "t": "Explorar aplicações web e classes comuns de vulnerabilidades"
+        },
+        {
+          "t": "Escalar privilégios e mover-se lateralmente em redes"
+        },
+        {
+          "t": "Atacar ambientes Active Directory e AWS"
+        },
+        {
+          "t": "Usar as ferramentas padrão do pentesting (Nmap, Metasploit, Burp Suite, Hydra, sqlmap)"
+        },
+        {
+          "t": "Reunir evidências como prova do trabalho realizado"
+        }
+      ]
+    }
+  },
+  "CWES": {
+    "id": "HTBCERT-ED1B45196C",
+    "idLabel": "Certificate ID",
+    "url": "https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-specialist",
+    "issuer": "Hack The Box",
+    "es": {
+      "desc": "Certificación de nivel intermedio de Hack The Box que evalúa habilidades de pentesting web y de bug bounty. Desde octubre de 2025 reemplaza a la antigua CBBH (Certified Bug Bounty Hunter) y exige completar al 100% la ruta Web Penetration Tester.",
+      "awarded": "7 jul 2025",
+      "validity": "De por vida",
+      "format": "Se auditan varias aplicaciones reales alojadas por HTB, por VPN, bajo una carta de compromiso (alcance y objetivos). No hay preguntas de opción múltiple: se deben entregar banderas (flags), alcanzar un mínimo de puntos y redactar un informe de nivel comercial con plantilla. El laboratorio dura 7 días, el informe se entrega en ese mismo plazo y un instructor lo revisa (hasta 20 días hábiles, normalmente menos).",
+      "bullets": [
+        {
+          "t": "Análisis estático y dinámico de aplicaciones y servicios web"
+        },
+        {
+          "t": "Recolección de información web: DNS, crawling, fingerprinting"
+        },
+        {
+          "t": "Proxies web, fuzzing y desofuscación de JavaScript"
+        },
+        {
+          "t": "XSS, inyección SQL (SQLMap) e inyección de comandos"
+        },
+        {
+          "t": "Subida de archivos, inclusión de archivos y ataques del lado del servidor (SSRF, SSTI)"
+        },
+        {
+          "t": "Autenticación rota, fuerza bruta en logins, IDOR, XXE y manipulación de verbos HTTP"
+        },
+        {
+          "t": "Ataques a APIs (OWASP API Security Top 10) y GraphQL"
+        },
+        {
+          "t": "Ataques a aplicaciones comunes y proceso de bug bounty"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Encontrar fallos que no aparecen en búsquedas de CVE ni en PoC conocidos"
+        },
+        {
+          "t": "Explotar vulnerabilidades web, de servicios y APIs de forma manual y automatizada"
+        },
+        {
+          "t": "Encadenar vulnerabilidades para demostrar el máximo impacto"
+        },
+        {
+          "t": "Redactar informes de nivel comercial con recomendaciones de remediación"
+        },
+        {
+          "t": "Aplicar procesos y metodologías de bug bounty"
+        }
+      ]
+    },
+    "en": {
+      "desc": "Intermediate-level Hack The Box certification assessing web application pentesting and bug bounty skills. Since October 2025 it replaces the former CBBH (Certified Bug Bounty Hunter) and requires completing 100% of the Web Penetration Tester path.",
+      "awarded": "Jul 7, 2025",
+      "validity": "Lifetime",
+      "format": "Several real applications hosted by HTB are tested over VPN under a letter of engagement (scope and objectives). There are no multiple-choice questions: candidates must submit flags, reach a minimum number of points and write a commercial-grade report from a template. The lab lasts 7 days, the report is due in the same window and an instructor reviews it (up to 20 business days, usually sooner).",
+      "bullets": [
+        {
+          "t": "Static and dynamic analysis of web applications and services"
+        },
+        {
+          "t": "Web information gathering: DNS, crawling, fingerprinting"
+        },
+        {
+          "t": "Web proxies, fuzzing and JavaScript deobfuscation"
+        },
+        {
+          "t": "XSS, SQL injection (SQLMap) and command injection"
+        },
+        {
+          "t": "File uploads, file inclusion and server-side attacks (SSRF, SSTI)"
+        },
+        {
+          "t": "Broken authentication, login brute forcing, IDOR, XXE and HTTP verb tampering"
+        },
+        {
+          "t": "API attacks (OWASP API Security Top 10) and GraphQL"
+        },
+        {
+          "t": "Attacking common applications and the bug bounty process"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Find issues that are not obvious from CVE searches or known PoCs"
+        },
+        {
+          "t": "Exploit web, service and API vulnerabilities manually and with automation"
+        },
+        {
+          "t": "Chain vulnerabilities to show maximum impact"
+        },
+        {
+          "t": "Write commercial-grade reports with remediation advice"
+        },
+        {
+          "t": "Apply bug bounty processes and methodologies"
+        }
+      ]
+    },
+    "pt": {
+      "desc": "Certificação de nível intermediário da Hack The Box que avalia habilidades de pentesting web e bug bounty. Desde outubro de 2025 substitui a antiga CBBH (Certified Bug Bounty Hunter) e exige concluir 100% da trilha Web Penetration Tester.",
+      "awarded": "7 jul 2025",
+      "validity": "Vitalícia",
+      "format": "São testadas várias aplicações reais hospedadas pela HTB, via VPN, sob uma carta de compromisso (escopo e objetivos). Não há questões de múltipla escolha: é preciso enviar flags, atingir um mínimo de pontos e redigir um relatório de nível comercial a partir de um modelo. O laboratório dura 7 dias, o relatório é entregue nesse mesmo prazo e um instrutor o revisa (até 20 dias úteis, normalmente menos).",
+      "bullets": [
+        {
+          "t": "Análise estática e dinâmica de aplicações e serviços web"
+        },
+        {
+          "t": "Coleta de informações web: DNS, crawling, fingerprinting"
+        },
+        {
+          "t": "Proxies web, fuzzing e desofuscação de JavaScript"
+        },
+        {
+          "t": "XSS, injeção SQL (SQLMap) e injeção de comandos"
+        },
+        {
+          "t": "Upload de arquivos, inclusão de arquivos e ataques do lado do servidor (SSRF, SSTI)"
+        },
+        {
+          "t": "Autenticação quebrada, força bruta em logins, IDOR, XXE e manipulação de verbos HTTP"
+        },
+        {
+          "t": "Ataques a APIs (OWASP API Security Top 10) e GraphQL"
+        },
+        {
+          "t": "Ataques a aplicações comuns e processo de bug bounty"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Encontrar falhas que não aparecem em buscas de CVE nem em PoCs conhecidos"
+        },
+        {
+          "t": "Explorar vulnerabilidades web, de serviços e APIs de forma manual e automatizada"
+        },
+        {
+          "t": "Encadear vulnerabilidades para demonstrar o máximo impacto"
+        },
+        {
+          "t": "Redigir relatórios de nível comercial com recomendações de correção"
+        },
+        {
+          "t": "Aplicar processos e metodologias de bug bounty"
+        }
+      ]
+    }
+  },
+  "PNPT": {
+    "id": "55433797",
+    "idLabel": "Certificate",
+    "url": "https://certifications.tcm-sec.com/PNPT/",
+    "issuer": "TCM Security",
+    "es": {
+      "desc": "Examen de TCM Security que evalúa la capacidad de realizar un pentest de red a nivel profesional. Es una simulación de un trabajo real, no un CTF: no hay banderas que capturar ni preguntas de opción múltiple.",
+      "awarded": "26 jul 2022",
+      "validity": "De por vida",
+      "format": "5 días completos para la evaluación, 2 días adicionales para redactar y entregar un informe profesional, y una presentación en vivo de 15 minutos ante evaluadores (pentesters senior). Se permite cualquier herramienta, incluidas las de IA, declarando su uso en el informe. El examen no es supervisado y se ejecuta en un entorno en la nube.",
+      "bullets": [
+        {
+          "t": "OSINT para reunir inteligencia sobre cómo atacar la red"
+        },
+        {
+          "t": "Pentest externo y evasión de antivirus y de egress"
+        },
+        {
+          "t": "Ataques a Active Directory"
+        },
+        {
+          "t": "Movimiento lateral y vertical"
+        },
+        {
+          "t": "Compromiso del controlador de dominio del examen"
+        },
+        {
+          "t": "Informe profesional detallado"
+        },
+        {
+          "t": "Presentación oral de resultados ante evaluadores"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Ejecutar un pentest de red de extremo a extremo, desde el reconocimiento hasta el dominio"
+        },
+        {
+          "t": "Comprometer un entorno Active Directory completo"
+        },
+        {
+          "t": "Comunicar hallazgos por escrito y de forma verbal a públicos técnicos"
+        },
+        {
+          "t": "Perfil orientado a roles de pentester, pentester de red y operador de red team"
+        }
+      ]
+    },
+    "en": {
+      "desc": "TCM Security exam that assesses the ability to perform a network penetration test at a professional level. It simulates a real engagement rather than a CTF: there are no flags to capture and no multiple-choice questions.",
+      "awarded": "Jul 26, 2022",
+      "validity": "Lifetime",
+      "format": "5 full days for the assessment, 2 additional days to write and submit a professional report, and a live 15-minute debrief with assessors (senior penetration testers). Any tool is allowed, including AI tools, as long as their use is disclosed in the report. The exam is not proctored and runs in a cloud environment.",
+      "bullets": [
+        {
+          "t": "OSINT to gather intelligence on how to attack the network"
+        },
+        {
+          "t": "External pentest, antivirus and egress bypassing"
+        },
+        {
+          "t": "Active Directory attacks"
+        },
+        {
+          "t": "Lateral and vertical movement"
+        },
+        {
+          "t": "Compromise of the exam domain controller"
+        },
+        {
+          "t": "Detailed professional report"
+        },
+        {
+          "t": "Live debrief of the results before assessors"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Run an end-to-end network pentest, from reconnaissance to domain compromise"
+        },
+        {
+          "t": "Compromise a full Active Directory environment"
+        },
+        {
+          "t": "Communicate findings in writing and verbally to technical audiences"
+        },
+        {
+          "t": "Profile aimed at penetration tester, network pentester and red team operator roles"
+        }
+      ]
+    },
+    "pt": {
+      "desc": "Exame da TCM Security que avalia a capacidade de realizar um pentest de rede em nível profissional. Simula um trabalho real, não um CTF: não há flags para capturar nem questões de múltipla escolha.",
+      "awarded": "26 jul 2022",
+      "validity": "Vitalícia",
+      "format": "5 dias completos para a avaliação, 2 dias adicionais para redigir e entregar um relatório profissional, e uma apresentação ao vivo de 15 minutos para avaliadores (pentesters sênior). Qualquer ferramenta é permitida, inclusive de IA, desde que o uso seja declarado no relatório. O exame não é supervisionado e roda em um ambiente na nuvem.",
+      "bullets": [
+        {
+          "t": "OSINT para reunir inteligência sobre como atacar a rede"
+        },
+        {
+          "t": "Pentest externo, evasão de antivírus e de egress"
+        },
+        {
+          "t": "Ataques ao Active Directory"
+        },
+        {
+          "t": "Movimento lateral e vertical"
+        },
+        {
+          "t": "Comprometimento do controlador de domínio do exame"
+        },
+        {
+          "t": "Relatório profissional detalhado"
+        },
+        {
+          "t": "Apresentação oral dos resultados para avaliadores"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Executar um pentest de rede de ponta a ponta, do reconhecimento ao domínio"
+        },
+        {
+          "t": "Comprometer um ambiente Active Directory completo"
+        },
+        {
+          "t": "Comunicar achados por escrito e verbalmente a públicos técnicos"
+        },
+        {
+          "t": "Perfil voltado a funções de pentester, pentester de rede e operador de red team"
+        }
+      ]
+    }
+  },
+  "CRTP": {
+    "id": "ADLID7609",
+    "idLabel": "Credential ID",
+    "url": "https://www.alteredsecurity.com/adlab",
+    "issuer": "Altered Security",
+    "es": {
+      "desc": "Certificación 100% práctica de Altered Security sobre ataque y defensa de Active Directory. Evalúa si se puede comprometer un dominio abusando de funciones nativas, sin depender de exploits parcheables, en infraestructura Windows totalmente actualizada.",
+      "awarded": "28 oct 2023",
+      "validity": "Hasta 28 oct 2029 (renovada)",
+      "format": "24 horas de trabajo práctico en un entorno Windows individual y completamente parcheado, con varios dominios y bosques y configuraciones propias de una empresa. Al final se entrega un informe con la solución de cada reto y mitigaciones prácticas. La vigencia es de 3 años y se renueva con un examen gratuito antes del vencimiento.",
+      "bullets": [
+        {
+          "t": "Enumeración de AD: usuarios, grupos, equipos, confianzas, GPO, ACL y BloodHound"
+        },
+        {
+          "t": "PowerShell y .NET ofensivo: evasión de Defender, AMSI y Constrained Language Mode"
+        },
+        {
+          "t": "Escalada de privilegios local y de dominio: Kerberoasting y delegación sin restricción y restringida"
+        },
+        {
+          "t": "Persistencia y dominancia: Golden, Silver y Diamond tickets, DCSync, AdminSDHolder"
+        },
+        {
+          "t": "Ataques entre confianzas y bosques, y enlaces de bases de datos SQL Server"
+        },
+        {
+          "t": "Abuso de AD CS (servicios de certificados)"
+        },
+        {
+          "t": "Evasión de MDE y MDI"
+        },
+        {
+          "t": "Defensas, monitoreo y engaño (deception)"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Entender y evaluar la seguridad de un entorno Active Directory"
+        },
+        {
+          "t": "Identificar y enumerar la información útil para construir rutas de ataque"
+        },
+        {
+          "t": "Ejecutar escalada local y de dominio, persistencia y abuso de confianzas"
+        },
+        {
+          "t": "Evadir antivirus y detecciones con pocas probabilidades de ser detectado"
+        },
+        {
+          "t": "Proponer mitigaciones y controles defensivos (LAPS, Credential Guard, administración por niveles)"
+        }
+      ]
+    },
+    "en": {
+      "desc": "100% hands-on Altered Security certification on attacking and defending Active Directory. It tests whether a domain can be compromised by abusing built-in features, without relying on patchable exploits, on fully patched Windows infrastructure.",
+      "awarded": "Oct 28, 2023",
+      "validity": "Until Oct 28, 2029 (renewed)",
+      "format": "24 hours of hands-on work in an individual, fully patched Windows environment with multiple domains and forests and enterprise-like configurations. At the end a report with the solution to each challenge and practical mitigations is submitted. Validity is 3 years, renewable with a free exam before expiry.",
+      "bullets": [
+        {
+          "t": "AD enumeration: users, groups, computers, trusts, GPOs, ACLs and BloodHound"
+        },
+        {
+          "t": "Offensive PowerShell and .NET: bypassing Defender, AMSI and Constrained Language Mode"
+        },
+        {
+          "t": "Local and domain privilege escalation: Kerberoasting, unconstrained and constrained delegation"
+        },
+        {
+          "t": "Persistence and dominance: Golden, Silver and Diamond tickets, DCSync, AdminSDHolder"
+        },
+        {
+          "t": "Cross-trust and cross-forest attacks, and SQL Server database links"
+        },
+        {
+          "t": "AD CS (certificate services) abuse"
+        },
+        {
+          "t": "MDE and MDI bypass"
+        },
+        {
+          "t": "Defenses, monitoring and deception"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Understand and assess the security of an Active Directory environment"
+        },
+        {
+          "t": "Identify and enumerate useful information to build attack paths"
+        },
+        {
+          "t": "Execute local and domain escalation, persistence and trust abuse"
+        },
+        {
+          "t": "Evade antivirus and detections with minimal chances of being detected"
+        },
+        {
+          "t": "Propose mitigations and defensive controls (LAPS, Credential Guard, tiered administration)"
+        }
+      ]
+    },
+    "pt": {
+      "desc": "Certificação 100% prática da Altered Security sobre ataque e defesa de Active Directory. Avalia se é possível comprometer um domínio abusando de funções nativas, sem depender de exploits corrigíveis, em infraestrutura Windows totalmente atualizada.",
+      "awarded": "28 out 2023",
+      "validity": "Até 28 out 2029 (renovada)",
+      "format": "24 horas de trabalho prático em um ambiente Windows individual e totalmente atualizado, com vários domínios e florestas e configurações típicas de empresa. Ao final entrega-se um relatório com a solução de cada desafio e mitigações práticas. A validade é de 3 anos e é renovada com um exame gratuito antes do vencimento.",
+      "bullets": [
+        {
+          "t": "Enumeração de AD: usuários, grupos, computadores, confianças, GPOs, ACLs e BloodHound"
+        },
+        {
+          "t": "PowerShell e .NET ofensivo: evasão de Defender, AMSI e Constrained Language Mode"
+        },
+        {
+          "t": "Escalada de privilégios local e de domínio: Kerberoasting e delegação irrestrita e restrita"
+        },
+        {
+          "t": "Persistência e dominância: Golden, Silver e Diamond tickets, DCSync, AdminSDHolder"
+        },
+        {
+          "t": "Ataques entre confianças e florestas, e links de banco de dados SQL Server"
+        },
+        {
+          "t": "Abuso de AD CS (serviços de certificados)"
+        },
+        {
+          "t": "Evasão de MDE e MDI"
+        },
+        {
+          "t": "Defesas, monitoramento e engano (deception)"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Entender e avaliar a segurança de um ambiente Active Directory"
+        },
+        {
+          "t": "Identificar e enumerar informações úteis para construir caminhos de ataque"
+        },
+        {
+          "t": "Executar escalada local e de domínio, persistência e abuso de confianças"
+        },
+        {
+          "t": "Evadir antivírus e detecções com poucas chances de ser detectado"
+        },
+        {
+          "t": "Propor mitigações e controles defensivos (LAPS, Credential Guard, administração em camadas)"
+        }
+      ]
+    }
+  },
+  "CRTA": {
+    "id": "CRTA-68f7b8ce29a45c6e4bace5b8",
+    "idLabel": "Certification ID",
+    "url": "https://cyberwarfare.live/product/red-team-analyst",
+    "issuer": "CyberWarfare Labs",
+    "es": {
+      "desc": "Certificación de nivel de entrada en red teaming de CyberWarfare Labs. Se obtiene al completar el curso Red Team Analyst, practicar 30 días en el laboratorio y aprobar un examen práctico de 6 horas. Demuestra una comprensión sólida de la metodología de red team en entornos externos e internos.",
+      "awarded": "21 oct 2025",
+      "validity": "De por vida",
+      "format": "Examen práctico de 6 horas, en un entorno de laboratorio real y basado en banderas (flags): no requiere entrega de informe.",
+      "bullets": [
+        {
+          "t": "Metodologías de red team y ciclo de vida del ataque"
+        },
+        {
+          "t": "Tácticas y técnicas de MITRE ATT&CK"
+        },
+        {
+          "t": "Reconocimiento de infraestructura empresarial interna y externa"
+        },
+        {
+          "t": "Ataques basados en Kerberos contra Active Directory totalmente parcheado"
+        },
+        {
+          "t": "Evasión de la segmentación de red en sistemas Linux y Windows actualizados"
+        },
+        {
+          "t": "Pivoting y movimiento lateral sigiloso en entornos con varios sistemas operativos"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Conocer las metodologías de red team y los TTPs de MITRE ATT&CK"
+        },
+        {
+          "t": "Encontrar y explotar el eslabón más débil de la cadena de un objetivo"
+        },
+        {
+          "t": "Realizar reconocimiento de infraestructura interna y externa"
+        },
+        {
+          "t": "Ejecutar ataques Kerberos, pivoting y movimiento lateral"
+        },
+        {
+          "t": "Perfil orientado a pentester y analista de red team, con camino hacia CRTS y MCRTA"
+        }
+      ]
+    },
+    "en": {
+      "desc": "Entry-level red teaming certification from CyberWarfare Labs. It is earned by completing the Red Team Analyst course, practicing for 30 days in the lab and passing a 6-hour practical exam. It demonstrates a strong understanding of red team methodology in external and internal environments.",
+      "awarded": "Oct 21, 2025",
+      "validity": "Lifetime",
+      "format": "6-hour practical exam in a live lab environment, flag-based: no report submission is required.",
+      "bullets": [
+        {
+          "t": "Red team methodologies and attack lifecycle"
+        },
+        {
+          "t": "MITRE ATT&CK tactics and techniques"
+        },
+        {
+          "t": "Reconnaissance of internal and external enterprise infrastructure"
+        },
+        {
+          "t": "Kerberos-based attacks against fully patched Active Directory"
+        },
+        {
+          "t": "Bypassing network segregation on updated Linux and Windows systems"
+        },
+        {
+          "t": "Stealthy pivoting and lateral movement across multi-OS environments"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Know red team methodologies and MITRE ATT&CK TTPs"
+        },
+        {
+          "t": "Find and exploit the weakest link in a target's chain"
+        },
+        {
+          "t": "Perform internal and external infrastructure reconnaissance"
+        },
+        {
+          "t": "Run Kerberos attacks, pivoting and lateral movement"
+        },
+        {
+          "t": "Profile aimed at penetration tester and red team analyst roles, with a path toward CRTS and MCRTA"
+        }
+      ]
+    },
+    "pt": {
+      "desc": "Certificação de nível de entrada em red teaming da CyberWarfare Labs. É obtida ao concluir o curso Red Team Analyst, praticar 30 dias no laboratório e ser aprovado em um exame prático de 6 horas. Demonstra um entendimento sólido da metodologia de red team em ambientes externos e internos.",
+      "awarded": "21 out 2025",
+      "validity": "Vitalícia",
+      "format": "Exame prático de 6 horas, em um ambiente de laboratório real e baseado em flags: não exige entrega de relatório.",
+      "bullets": [
+        {
+          "t": "Metodologias de red team e ciclo de vida do ataque"
+        },
+        {
+          "t": "Táticas e técnicas do MITRE ATT&CK"
+        },
+        {
+          "t": "Reconhecimento de infraestrutura empresarial interna e externa"
+        },
+        {
+          "t": "Ataques baseados em Kerberos contra Active Directory totalmente atualizado"
+        },
+        {
+          "t": "Evasão da segmentação de rede em sistemas Linux e Windows atualizados"
+        },
+        {
+          "t": "Pivoting e movimento lateral furtivo em ambientes com vários sistemas operacionais"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Conhecer as metodologias de red team e os TTPs do MITRE ATT&CK"
+        },
+        {
+          "t": "Encontrar e explorar o elo mais fraco da cadeia de um alvo"
+        },
+        {
+          "t": "Realizar reconhecimento de infraestrutura interna e externa"
+        },
+        {
+          "t": "Executar ataques Kerberos, pivoting e movimento lateral"
+        },
+        {
+          "t": "Perfil voltado a pentester e analista de red team, com caminho rumo a CRTS e MCRTA"
+        }
+      ]
+    }
+  },
+  "eWPTX": {
+    "id": "166074523",
+    "idLabel": "Certification ID",
+    "url": "https://ine.com/security/certifications/ewptx-certification",
+    "issuer": "INE Security",
+    "es": {
+      "desc": "Certificación 100% práctica de INE Security, la más avanzada de su portafolio en pruebas de penetración web. Valida habilidades avanzadas para ejecutar pentests en profundidad sobre aplicaciones web modernas, con escenarios que simulan situaciones reales.",
+      "awarded": "9 nov 2025",
+      "validity": "3 años (renovable)",
+      "format": "Examen práctico (hands-on) con calificación automática: los resultados llegan unas horas después de terminarlo, con un reporte de desempeño por sección. Incluye un reintento gratuito dentro de 14 días si no se aprueba.",
+      "bullets": [
+        {
+          "t": "Metodología de pentesting web (10%)"
+        },
+        {
+          "t": "Reconocimiento web, activo y pasivo (15%)"
+        },
+        {
+          "t": "Ataques de autenticación: SSO, sesiones, OAuth y OpenID Connect (15%)"
+        },
+        {
+          "t": "Inyecciones: SQL (por error, ciega, por tiempo) y NoSQL (15%)"
+        },
+        {
+          "t": "Pruebas de API, incluidos límites de tasa (25%)"
+        },
+        {
+          "t": "Ataques del lado del servidor: SSRF, deserialización y LDAP (10%)"
+        },
+        {
+          "t": "Evasión de filtros y bypass de WAF (10%)"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Evaluar una aplicación web contra prácticas estándar y priorizar por impacto de negocio y riesgo"
+        },
+        {
+          "t": "Hacer reconocimiento pasivo y activo (WHOIS, DNS, subdominios) y buscar secretos en repositorios Git"
+        },
+        {
+          "t": "Atacar autenticación y gestión de sesiones, incluido OAuth y OpenID Connect"
+        },
+        {
+          "t": "Explotar inyecciones SQL y NoSQL, y automatizar con SQLMap"
+        },
+        {
+          "t": "Probar endpoints de API y evadir límites de tasa"
+        },
+        {
+          "t": "Explotar SSRF, deserialización e inyección LDAP; evadir WAF con codificación y ofuscación"
+        }
+      ]
+    },
+    "en": {
+      "desc": "A 100% hands-on certification from INE Security, the most advanced web application pentesting credential in its portfolio. It validates the advanced skills needed to run in-depth penetration tests on modern web applications, in scenarios that simulate real situations.",
+      "awarded": "Nov 9, 2025",
+      "validity": "3 years (renewable)",
+      "format": "Hands-on exam with automatic grading: results arrive a few hours after finishing, with a per-section performance report. A free retake within 14 days is included if the exam is not passed.",
+      "bullets": [
+        {
+          "t": "Web application pentesting methodology (10%)"
+        },
+        {
+          "t": "Web reconnaissance, active and passive (15%)"
+        },
+        {
+          "t": "Authentication attacks: SSO, sessions, OAuth and OpenID Connect (15%)"
+        },
+        {
+          "t": "Injection: SQL (error-based, blind, time-based) and NoSQL (15%)"
+        },
+        {
+          "t": "API penetration testing, including rate limiting (25%)"
+        },
+        {
+          "t": "Server-side attacks: SSRF, deserialization and LDAP (10%)"
+        },
+        {
+          "t": "Filter evasion and WAF bypass (10%)"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Assess a web application against industry practices and prioritize by business impact and risk"
+        },
+        {
+          "t": "Perform passive and active recon (WHOIS, DNS, subdomains) and find secrets in Git repositories"
+        },
+        {
+          "t": "Attack authentication and session management, including OAuth and OpenID Connect"
+        },
+        {
+          "t": "Exploit SQL and NoSQL injection, and automate with SQLMap"
+        },
+        {
+          "t": "Test API endpoints and bypass rate limiting"
+        },
+        {
+          "t": "Exploit SSRF, deserialization and LDAP injection; bypass WAFs using encoding and obfuscation"
+        }
+      ]
+    },
+    "pt": {
+      "desc": "Certificação 100% prática da INE Security, a mais avançada do seu portfólio em testes de intrusão web. Valida habilidades avançadas para executar pentests em profundidade em aplicações web modernas, com cenários que simulam situações reais.",
+      "awarded": "9 nov 2025",
+      "validity": "3 anos (renovável)",
+      "format": "Exame prático (hands-on) com correção automática: os resultados chegam algumas horas após o término, com um relatório de desempenho por seção. Inclui uma nova tentativa gratuita em até 14 dias caso não seja aprovado.",
+      "bullets": [
+        {
+          "t": "Metodologia de pentest web (10%)"
+        },
+        {
+          "t": "Reconhecimento web, ativo e passivo (15%)"
+        },
+        {
+          "t": "Ataques de autenticação: SSO, sessões, OAuth e OpenID Connect (15%)"
+        },
+        {
+          "t": "Injeções: SQL (por erro, cega, por tempo) e NoSQL (15%)"
+        },
+        {
+          "t": "Testes de API, incluindo limites de taxa (25%)"
+        },
+        {
+          "t": "Ataques do lado do servidor: SSRF, desserialização e LDAP (10%)"
+        },
+        {
+          "t": "Evasão de filtros e bypass de WAF (10%)"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Avaliar uma aplicação web contra práticas padrão e priorizar por impacto de negócio e risco"
+        },
+        {
+          "t": "Fazer reconhecimento passivo e ativo (WHOIS, DNS, subdomínios) e buscar segredos em repositórios Git"
+        },
+        {
+          "t": "Atacar autenticação e gestão de sessões, incluindo OAuth e OpenID Connect"
+        },
+        {
+          "t": "Explorar injeções SQL e NoSQL, e automatizar com SQLMap"
+        },
+        {
+          "t": "Testar endpoints de API e contornar limites de taxa"
+        },
+        {
+          "t": "Explorar SSRF, desserialização e injeção LDAP; evadir WAF com codificação e ofuscação"
+        }
+      ]
+    }
+  },
+  "eCPPT": {
+    "id": "79641074",
+    "idLabel": "Certification ID",
+    "url": "https://ine.com/security/certifications/ecppt-certification",
+    "issuer": "INE Security",
+    "es": {
+      "desc": "Certificación práctica de INE Security para pentesters profesionales, siguiente paso de su ruta de Red Team. Evalúa un pentest completo: reconocimiento, acceso inicial, explotación, post-explotación y ataques a Active Directory.",
+      "awarded": "10 may 2023",
+      "validity": "3 años (renovable)",
+      "format": "Según INE Security, el examen vigente es 100% práctico, con calificación automática: los resultados llegan unas horas después y el reporte muestra el desempeño por sección. Se recomienda experiencia previa de 2 o más años en seguridad ofensiva.",
+      "bullets": [
+        {
+          "t": "Pentesting de Active Directory: enumeración, AS-REP roasting, pass-the-hash, pass-the-ticket y Domain Admin (30%)"
+        },
+        {
+          "t": "Explotación y post-explotación: escalada de privilegios, volcado y cracking de hashes (25%)"
+        },
+        {
+          "t": "Acceso inicial: enumeración de usuarios, password spraying y fuerza bruta (15%)"
+        },
+        {
+          "t": "Pentesting de aplicaciones web: SQLi, XSS, inyección de comandos y componentes desactualizados (15%)"
+        },
+        {
+          "t": "Recolección de información y reconocimiento: descubrimiento de hosts y escaneo de puertos (10%)"
+        },
+        {
+          "t": "Desarrollo de exploits: desbordamientos de pila y de búfer (5%)"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Realizar reconocimiento y enumeración de servicios"
+        },
+        {
+          "t": "Obtener acceso inicial mediante ataques de credenciales y explotación web"
+        },
+        {
+          "t": "Escalar privilegios y moverse lateralmente, y reutilizar credenciales crackeadas"
+        },
+        {
+          "t": "Atacar Active Directory hasta alcanzar Domain Admin"
+        },
+        {
+          "t": "Escribir o modificar código de exploit básico y exfiltrar datos de sistemas comprometidos"
+        }
+      ]
+    },
+    "en": {
+      "desc": "Hands-on INE Security certification for professional pentesters, the next step in its Red Team track. It assesses a complete pentest: reconnaissance, initial access, exploitation, post-exploitation and Active Directory attacks.",
+      "awarded": "May 10, 2023",
+      "validity": "3 years (renewable)",
+      "format": "According to INE Security, the current exam is 100% practical with automatic grading: results arrive a few hours later and the report shows performance per section. 2+ years of prior offensive security experience is recommended.",
+      "bullets": [
+        {
+          "t": "Active Directory pentesting: enumeration, AS-REP roasting, pass-the-hash, pass-the-ticket and Domain Admin (30%)"
+        },
+        {
+          "t": "Exploitation and post-exploitation: privilege escalation, hash dumping and cracking (25%)"
+        },
+        {
+          "t": "Initial access: username enumeration, password spraying and brute force (15%)"
+        },
+        {
+          "t": "Web application pentesting: SQLi, XSS, command injection and outdated components (15%)"
+        },
+        {
+          "t": "Information gathering and reconnaissance: host discovery and port scanning (10%)"
+        },
+        {
+          "t": "Exploit development: stack and buffer overflows (5%)"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Perform reconnaissance and service enumeration"
+        },
+        {
+          "t": "Gain initial access through credential attacks and web exploitation"
+        },
+        {
+          "t": "Escalate privileges, move laterally and reuse cracked credentials"
+        },
+        {
+          "t": "Attack Active Directory up to Domain Admin"
+        },
+        {
+          "t": "Write or modify basic exploit code and exfiltrate data from compromised systems"
+        }
+      ]
+    },
+    "pt": {
+      "desc": "Certificação prática da INE Security para pentesters profissionais, próximo passo da sua trilha de Red Team. Avalia um pentest completo: reconhecimento, acesso inicial, exploração, pós-exploração e ataques ao Active Directory.",
+      "awarded": "10 mai 2023",
+      "validity": "3 anos (renovável)",
+      "format": "Segundo a INE Security, o exame vigente é 100% prático, com correção automática: os resultados chegam algumas horas depois e o relatório mostra o desempenho por seção. Recomenda-se experiência prévia de 2 ou mais anos em segurança ofensiva.",
+      "bullets": [
+        {
+          "t": "Pentest de Active Directory: enumeração, AS-REP roasting, pass-the-hash, pass-the-ticket e Domain Admin (30%)"
+        },
+        {
+          "t": "Exploração e pós-exploração: escalada de privilégios, extração e quebra de hashes (25%)"
+        },
+        {
+          "t": "Acesso inicial: enumeração de usuários, password spraying e força bruta (15%)"
+        },
+        {
+          "t": "Pentest de aplicações web: SQLi, XSS, injeção de comandos e componentes desatualizados (15%)"
+        },
+        {
+          "t": "Coleta de informações e reconhecimento: descoberta de hosts e varredura de portas (10%)"
+        },
+        {
+          "t": "Desenvolvimento de exploits: estouros de pilha e de buffer (5%)"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Realizar reconhecimento e enumeração de serviços"
+        },
+        {
+          "t": "Obter acesso inicial por ataques de credenciais e exploração web"
+        },
+        {
+          "t": "Escalar privilégios, mover-se lateralmente e reutilizar credenciais quebradas"
+        },
+        {
+          "t": "Atacar o Active Directory até alcançar Domain Admin"
+        },
+        {
+          "t": "Escrever ou modificar código de exploit básico e exfiltrar dados de sistemas comprometidos"
+        }
+      ]
+    }
+  },
+  "eJPT": {
+    "id": "109390757",
+    "idLabel": "Certification ID",
+    "url": "https://ine.com/security/certifications/ejpt-certification",
+    "issuer": "INE Security",
+    "es": {
+      "desc": "Certificación práctica de nivel de entrada de INE Security para pentesters junior. Valida los conocimientos y habilidades necesarios para ese rol y está pensada para personas con poca o ninguna experiencia previa en ciberseguridad.",
+      "awarded": "19 jul 2024",
+      "validity": "3 años (renovable)",
+      "format": "Examen práctico en laboratorio, donde se responden preguntas sobre lo que se encuentra en el entorno (versión 2: 35 preguntas en 48 horas). Calificación automática con resultados en pocas horas y reporte por sección.",
+      "bullets": [
+        {
+          "t": "Pentesting de hosts y redes (35%): modificar exploits, Metasploit, pivoting con rutas y port forwarding, fuerza bruta y cracking de hashes"
+        },
+        {
+          "t": "Metodologías de evaluación (25%): descubrir hosts, puertos, servicios y sistema operativo, recopilar información pública y valorar la severidad"
+        },
+        {
+          "t": "Auditoría de hosts y redes (25%): enumerar sistemas, usuarios y redes, transferir archivos y recolectar hashes y contraseñas"
+        },
+        {
+          "t": "Pentesting de aplicaciones web (15%): encontrar vulnerabilidades, descubrir archivos y directorios ocultos y atacar logins por fuerza bruta"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Realizar pruebas de penetración básicas a redes y hosts"
+        },
+        {
+          "t": "Usar Metasploit y pivotar a través de redes"
+        },
+        {
+          "t": "Crackear contraseñas y enumerar sistemas"
+        },
+        {
+          "t": "Probar aplicaciones web"
+        },
+        {
+          "t": "Base sólida para continuar hacia eCPPT"
+        }
+      ]
+    },
+    "en": {
+      "desc": "Entry-level hands-on INE Security certification for junior penetration testers. It validates the knowledge and skills needed for that role and is meant for people with little to no prior cybersecurity experience.",
+      "awarded": "Jul 19, 2024",
+      "validity": "3 years (renewable)",
+      "format": "Hands-on lab exam in which questions about what is found in the environment are answered (version 2: 35 questions in 48 hours). Automatic grading with results within a few hours and a per-section report.",
+      "bullets": [
+        {
+          "t": "Host and network penetration testing (35%): modifying exploits, Metasploit, pivoting via routes and port forwarding, brute force and hash cracking"
+        },
+        {
+          "t": "Assessment methodologies (25%): discovering hosts, ports, services and OS, gathering public information and rating severity"
+        },
+        {
+          "t": "Host and network auditing (25%): enumerating systems, users and networks, transferring files and collecting hashes and passwords"
+        },
+        {
+          "t": "Web application penetration testing (15%): finding vulnerabilities, discovering hidden files and directories and brute-forcing logins"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Perform basic network and host penetration tests"
+        },
+        {
+          "t": "Use Metasploit and pivot through networks"
+        },
+        {
+          "t": "Crack passwords and enumerate systems"
+        },
+        {
+          "t": "Test web applications"
+        },
+        {
+          "t": "Solid foundation to progress toward eCPPT"
+        }
+      ]
+    },
+    "pt": {
+      "desc": "Certificação prática de nível de entrada da INE Security para pentesters júnior. Valida os conhecimentos e habilidades necessários para esse papel e é pensada para pessoas com pouca ou nenhuma experiência prévia em cibersegurança.",
+      "awarded": "19 jul 2024",
+      "validity": "3 anos (renovável)",
+      "format": "Exame prático em laboratório, no qual se respondem perguntas sobre o que é encontrado no ambiente (versão 2: 35 perguntas em 48 horas). Correção automática com resultados em poucas horas e relatório por seção.",
+      "bullets": [
+        {
+          "t": "Pentest de hosts e redes (35%): modificar exploits, Metasploit, pivoting com rotas e port forwarding, força bruta e quebra de hashes"
+        },
+        {
+          "t": "Metodologias de avaliação (25%): descobrir hosts, portas, serviços e sistema operacional, coletar informações públicas e avaliar a severidade"
+        },
+        {
+          "t": "Auditoria de hosts e redes (25%): enumerar sistemas, usuários e redes, transferir arquivos e coletar hashes e senhas"
+        },
+        {
+          "t": "Pentest de aplicações web (15%): encontrar vulnerabilidades, descobrir arquivos e diretórios ocultos e atacar logins por força bruta"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Realizar testes de intrusão básicos em redes e hosts"
+        },
+        {
+          "t": "Usar Metasploit e fazer pivoting entre redes"
+        },
+        {
+          "t": "Quebrar senhas e enumerar sistemas"
+        },
+        {
+          "t": "Testar aplicações web"
+        },
+        {
+          "t": "Base sólida para avançar rumo à eCPPT"
+        }
+      ]
+    }
+  },
+  "CEH Master": {
+    "id": "ECC7834695102",
+    "idLabel": "Certification Number",
+    "url": "https://www.eccouncil.org/train-certify/ceh-master",
+    "issuer": "EC-Council",
+    "es": {
+      "desc": "Designación de EC-Council por encima de la certificación CEH. Se otorga a quien aprueba tanto el examen CEH de opción múltiple (acreditado ANSI) como el CEH Practical, y acredita conocimiento y habilidad práctica demostrados.",
+      "awarded": "23 ago 2024",
+      "validity": "Hasta 22 ago 2027",
+      "format": "Combina el examen CEH de 4 horas (125 preguntas de opción múltiple) y el CEH Practical de 6 horas (20 retos prácticos en máquinas, redes y aplicaciones reales que imitan una red corporativa).",
+      "bullets": [
+        {
+          "t": "Identificación de vectores de amenaza"
+        },
+        {
+          "t": "Escaneo de redes y detección de sistemas operativos"
+        },
+        {
+          "t": "Análisis de vulnerabilidades"
+        },
+        {
+          "t": "Hacking de sistemas"
+        },
+        {
+          "t": "Hacking de aplicaciones web"
+        },
+        {
+          "t": "Vulnerabilidades en sistemas operativos, bases de datos y redes"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Demostrar conocimiento de técnicas de hacking ético (CEH)"
+        },
+        {
+          "t": "Demostrar habilidades prácticas en un laboratorio supervisado (CEH Practical)"
+        },
+        {
+          "t": "Cumplir con una acreditación ISO/IEC 17024 / ANAB"
+        }
+      ]
+    },
+    "en": {
+      "desc": "EC-Council designation above the CEH certification. It is awarded to those who pass both the ANSI-accredited multiple-choice CEH exam and the CEH Practical, and it proves demonstrated knowledge and hands-on skill.",
+      "awarded": "Aug 23, 2024",
+      "validity": "Until Aug 22, 2027",
+      "format": "Combines the 4-hour CEH exam (125 multiple-choice questions) and the 6-hour CEH Practical (20 hands-on challenges on live machines, networks and applications mimicking a corporate network).",
+      "bullets": [
+        {
+          "t": "Threat vector identification"
+        },
+        {
+          "t": "Network scanning and OS detection"
+        },
+        {
+          "t": "Vulnerability analysis"
+        },
+        {
+          "t": "System hacking"
+        },
+        {
+          "t": "Web application hacking"
+        },
+        {
+          "t": "Vulnerabilities across operating systems, databases and networks"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Demonstrate ethical hacking knowledge (CEH)"
+        },
+        {
+          "t": "Demonstrate hands-on skills in a proctored lab (CEH Practical)"
+        },
+        {
+          "t": "Meet an ISO/IEC 17024 / ANAB accreditation"
+        }
+      ]
+    },
+    "pt": {
+      "desc": "Designação do EC-Council acima da certificação CEH. É concedida a quem é aprovado tanto no exame CEH de múltipla escolha (acreditado ANSI) quanto no CEH Practical, e comprova conhecimento e habilidade prática demonstrados.",
+      "awarded": "23 ago 2024",
+      "validity": "Até 22 ago 2027",
+      "format": "Combina o exame CEH de 4 horas (125 questões de múltipla escolha) e o CEH Practical de 6 horas (20 desafios práticos em máquinas, redes e aplicações reais que imitam uma rede corporativa).",
+      "bullets": [
+        {
+          "t": "Identificação de vetores de ameaça"
+        },
+        {
+          "t": "Varredura de redes e detecção de sistemas operacionais"
+        },
+        {
+          "t": "Análise de vulnerabilidades"
+        },
+        {
+          "t": "Hacking de sistemas"
+        },
+        {
+          "t": "Hacking de aplicações web"
+        },
+        {
+          "t": "Vulnerabilidades em sistemas operacionais, bancos de dados e redes"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Demonstrar conhecimento de técnicas de hacking ético (CEH)"
+        },
+        {
+          "t": "Demonstrar habilidades práticas em um laboratório supervisionado (CEH Practical)"
+        },
+        {
+          "t": "Atender a uma acreditação ISO/IEC 17024 / ANAB"
+        }
+      ]
+    }
+  },
+  "CEH Practical": {
+    "id": "ECC6472015398",
+    "idLabel": "Certification Number",
+    "url": "https://www.eccouncil.org/programs/certified-ethical-hacker-ceh-practical",
+    "issuer": "EC-Council",
+    "es": {
+      "desc": "Examen práctico de EC-Council que pone a prueba habilidades de hacking ético en una red corporativa simulada, con máquinas virtuales, redes y aplicaciones reales, más allá del conocimiento teórico.",
+      "awarded": "23 ago 2024",
+      "validity": "Hasta 22 ago 2027",
+      "format": "6 horas, 20 escenarios reales con preguntas en un cyber range (iLabs), con supervisión (proctoring) remota desde casa. Se aprueba con 70%.",
+      "bullets": [
+        {
+          "t": "Identificación de vectores de amenaza"
+        },
+        {
+          "t": "Escaneo de redes y detección de sistemas operativos"
+        },
+        {
+          "t": "Análisis de vulnerabilidades en redes, infraestructura y sistemas finales"
+        },
+        {
+          "t": "Hacking de sistemas, esteganografía y borrado de huellas"
+        },
+        {
+          "t": "Malware, virus y gusanos usados para explotar sistemas"
+        },
+        {
+          "t": "Sniffing de paquetes"
+        },
+        {
+          "t": "Ataques a servidores y aplicaciones web: directory traversal, parameter tampering y XSS"
+        },
+        {
+          "t": "Inyección SQL y ataques criptográficos"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Entender los vectores de ataque y escanear redes para encontrar equipos vivos y vulnerables"
+        },
+        {
+          "t": "Hacer banner grabbing, enumeración de servicios y de usuarios"
+        },
+        {
+          "t": "Ejecutar hacking de sistemas, esteganografía y borrado de huellas"
+        },
+        {
+          "t": "Usar malware y herramientas ofensivas para explotar sistemas"
+        },
+        {
+          "t": "Atacar servidores y aplicaciones web, y ejecutar inyección SQL"
+        },
+        {
+          "t": "Realizar análisis de vulnerabilidades sobre organizaciones objetivo"
+        }
+      ]
+    },
+    "en": {
+      "desc": "EC-Council hands-on exam testing ethical hacking skills in a simulated corporate network with live virtual machines, networks and applications, beyond theoretical knowledge.",
+      "awarded": "Aug 23, 2024",
+      "validity": "Until Aug 22, 2027",
+      "format": "6 hours, 20 real-life scenarios with questions in a cyber range (iLabs), proctored remotely from home. Passing score is 70%.",
+      "bullets": [
+        {
+          "t": "Threat vector identification"
+        },
+        {
+          "t": "Network scanning and OS detection"
+        },
+        {
+          "t": "Vulnerability analysis across networks, infrastructure and end systems"
+        },
+        {
+          "t": "System hacking, steganography and covering tracks"
+        },
+        {
+          "t": "Malware, viruses and worms used to exploit systems"
+        },
+        {
+          "t": "Packet sniffing"
+        },
+        {
+          "t": "Web server and web application attacks: directory traversal, parameter tampering and XSS"
+        },
+        {
+          "t": "SQL injection and cryptography attacks"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Understand attack vectors and scan networks to find live and vulnerable machines"
+        },
+        {
+          "t": "Perform OS banner grabbing, service and user enumeration"
+        },
+        {
+          "t": "Carry out system hacking, steganography and covering tracks"
+        },
+        {
+          "t": "Use malware and offensive tooling to exploit systems"
+        },
+        {
+          "t": "Attack web servers and applications, and perform SQL injection"
+        },
+        {
+          "t": "Run vulnerability analysis against target organizations"
+        }
+      ]
+    },
+    "pt": {
+      "desc": "Exame prático do EC-Council que testa habilidades de hacking ético em uma rede corporativa simulada, com máquinas virtuais, redes e aplicações reais, além do conhecimento teórico.",
+      "awarded": "23 ago 2024",
+      "validity": "Até 22 ago 2027",
+      "format": "6 horas, 20 cenários reais com perguntas em um cyber range (iLabs), com supervisão (proctoring) remota de casa. A aprovação exige 70%.",
+      "bullets": [
+        {
+          "t": "Identificação de vetores de ameaça"
+        },
+        {
+          "t": "Varredura de redes e detecção de sistemas operacionais"
+        },
+        {
+          "t": "Análise de vulnerabilidades em redes, infraestrutura e sistemas finais"
+        },
+        {
+          "t": "Hacking de sistemas, esteganografia e remoção de rastros"
+        },
+        {
+          "t": "Malware, vírus e worms usados para explorar sistemas"
+        },
+        {
+          "t": "Sniffing de pacotes"
+        },
+        {
+          "t": "Ataques a servidores e aplicações web: directory traversal, parameter tampering e XSS"
+        },
+        {
+          "t": "Injeção SQL e ataques criptográficos"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Entender os vetores de ataque e varrer redes para encontrar máquinas ativas e vulneráveis"
+        },
+        {
+          "t": "Fazer banner grabbing, enumeração de serviços e de usuários"
+        },
+        {
+          "t": "Executar hacking de sistemas, esteganografia e remoção de rastros"
+        },
+        {
+          "t": "Usar malware e ferramentas ofensivas para explorar sistemas"
+        },
+        {
+          "t": "Atacar servidores e aplicações web, e executar injeção SQL"
+        },
+        {
+          "t": "Realizar análise de vulnerabilidades em organizações-alvo"
+        }
+      ]
+    }
+  },
+  "CEH": {
+    "id": "ECC0873264915",
+    "idLabel": "Certification Number",
+    "url": "https://www.eccouncil.org/programs/certified-ethical-hacker-ceh",
+    "issuer": "EC-Council",
+    "es": {
+      "desc": "Certificación de EC-Council, acreditada ISO/IEC 17024, que valida el conocimiento de las técnicas, herramientas y contramedidas que usa un hacker ético, a lo largo de las cinco fases del hacking: reconocimiento, escaneo, obtención de acceso, mantenimiento del acceso y borrado de huellas.",
+      "awarded": "29 ago 2022",
+      "validity": "Venció el 28 ago 2025",
+      "format": "Examen de 4 horas con 125 preguntas de opción múltiple (código 312-50), basado en el currículo de 20 módulos de EC-Council.",
+      "bullets": [
+        {
+          "t": "Introducción al hacking ético y metodologías de ataque"
+        },
+        {
+          "t": "Reconocimiento (footprinting), escaneo y enumeración"
+        },
+        {
+          "t": "Análisis de vulnerabilidades y hacking de sistemas"
+        },
+        {
+          "t": "Malware, sniffing e ingeniería social"
+        },
+        {
+          "t": "Denegación de servicio y secuestro de sesiones"
+        },
+        {
+          "t": "Evasión de IDS, firewalls y honeypots"
+        },
+        {
+          "t": "Hacking de servidores y aplicaciones web, e inyección SQL"
+        },
+        {
+          "t": "Redes inalámbricas, dispositivos móviles, IoT y OT"
+        },
+        {
+          "t": "Computación en la nube y criptografía"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Conocer las fases, técnicas y herramientas del hacking ético"
+        },
+        {
+          "t": "Reconocer vectores de ataque y vulnerabilidades en sistemas, redes y aplicaciones"
+        },
+        {
+          "t": "Aplicar contramedidas y buenas prácticas de defensa"
+        }
+      ]
+    },
+    "en": {
+      "desc": "EC-Council certification, ISO/IEC 17024 accredited, validating knowledge of the techniques, tools and countermeasures used by an ethical hacker across the five phases of hacking: reconnaissance, scanning, gaining access, maintaining access and covering tracks.",
+      "awarded": "Aug 29, 2022",
+      "validity": "Expired Aug 28, 2025",
+      "format": "4-hour exam with 125 multiple-choice questions (code 312-50), based on EC-Council's 20-module curriculum.",
+      "bullets": [
+        {
+          "t": "Introduction to ethical hacking and attack methodologies"
+        },
+        {
+          "t": "Reconnaissance (footprinting), scanning and enumeration"
+        },
+        {
+          "t": "Vulnerability analysis and system hacking"
+        },
+        {
+          "t": "Malware, sniffing and social engineering"
+        },
+        {
+          "t": "Denial of service and session hijacking"
+        },
+        {
+          "t": "Evading IDS, firewalls and honeypots"
+        },
+        {
+          "t": "Hacking web servers and applications, and SQL injection"
+        },
+        {
+          "t": "Wireless networks, mobile devices, IoT and OT"
+        },
+        {
+          "t": "Cloud computing and cryptography"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Know the phases, techniques and tools of ethical hacking"
+        },
+        {
+          "t": "Recognize attack vectors and vulnerabilities in systems, networks and applications"
+        },
+        {
+          "t": "Apply countermeasures and defensive best practices"
+        }
+      ]
+    },
+    "pt": {
+      "desc": "Certificação do EC-Council, acreditada ISO/IEC 17024, que valida o conhecimento das técnicas, ferramentas e contramedidas usadas por um hacker ético ao longo das cinco fases do hacking: reconhecimento, varredura, obtenção de acesso, manutenção de acesso e remoção de rastros.",
+      "awarded": "29 ago 2022",
+      "validity": "Venceu em 28 ago 2025",
+      "format": "Exame de 4 horas com 125 questões de múltipla escolha (código 312-50), baseado no currículo de 20 módulos do EC-Council.",
+      "bullets": [
+        {
+          "t": "Introdução ao hacking ético e metodologias de ataque"
+        },
+        {
+          "t": "Reconhecimento (footprinting), varredura e enumeração"
+        },
+        {
+          "t": "Análise de vulnerabilidades e hacking de sistemas"
+        },
+        {
+          "t": "Malware, sniffing e engenharia social"
+        },
+        {
+          "t": "Negação de serviço e sequestro de sessões"
+        },
+        {
+          "t": "Evasão de IDS, firewalls e honeypots"
+        },
+        {
+          "t": "Hacking de servidores e aplicações web, e injeção SQL"
+        },
+        {
+          "t": "Redes sem fio, dispositivos móveis, IoT e OT"
+        },
+        {
+          "t": "Computação em nuvem e criptografia"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Conhecer as fases, técnicas e ferramentas do hacking ético"
+        },
+        {
+          "t": "Reconhecer vetores de ataque e vulnerabilidades em sistemas, redes e aplicações"
+        },
+        {
+          "t": "Aplicar contramedidas e boas práticas de defesa"
+        }
+      ]
+    }
+  },
+  "CPTE": {
+    "id": "18346-165-366-7312",
+    "idLabel": "Certification ID",
+    "url": "https://mile2.ca/certifications/cpte/",
+    "issuer": "Mile2",
+    "es": {
+      "desc": "Certificación de Mile2 (C)PTE, Certified Penetration Testing Engineer) que evalúa metodologías de pruebas de penetración y de reporte. Combina habilidades técnicas con competencias de negocio: justificar las pruebas y reducir el riesgo mediante controles de seguridad.",
+      "awarded": "13 feb 2015",
+      "validity": "De por vida",
+      "format": "Examen en línea de 2 horas con 100 preguntas de opción múltiple, rendido desde la cuenta de Mile2; se requiere un mínimo de 70%. El curso consta de 13 módulos y 13 laboratorios prácticos.",
+      "bullets": [
+        {
+          "t": "Logística técnica y de negocio del pentesting"
+        },
+        {
+          "t": "Recolección de información y detección de sistemas activos"
+        },
+        {
+          "t": "Banner grabbing y enumeración"
+        },
+        {
+          "t": "Evaluación automatizada de vulnerabilidades"
+        },
+        {
+          "t": "Hacking de sistemas operativos y técnicas avanzadas de explotación"
+        },
+        {
+          "t": "Técnicas de evasión y hacking con PowerShell"
+        },
+        {
+          "t": "Redes y sniffing"
+        },
+        {
+          "t": "Hacking de tecnologías web, móviles e IoT"
+        },
+        {
+          "t": "Fundamentos de redacción de informes"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Dominar los cinco elementos clave: recolección de información, escaneo, enumeración, explotación y reporte"
+        },
+        {
+          "t": "Aplicar procedimientos sólidos de prueba y reporte ante la alta gerencia"
+        },
+        {
+          "t": "Conocer las técnicas que usan los atacantes maliciosos para obtener y destruir datos"
+        },
+        {
+          "t": "Justificar las pruebas y optimizar los controles de seguridad para reducir el riesgo de negocio"
+        }
+      ]
+    },
+    "en": {
+      "desc": "Mile2 certification (C)PTE, Certified Penetration Testing Engineer) assessing penetration testing and reporting methodology. It combines technical skills with business skills: justifying testing activities and reducing risk through security controls.",
+      "awarded": "Feb 13, 2015",
+      "validity": "Lifetime",
+      "format": "Online exam of 2 hours with 100 multiple-choice questions, taken from the Mile2 account; a minimum score of 70% is required. The course has 13 modules and 13 hands-on labs.",
+      "bullets": [
+        {
+          "t": "Business and technical logistics of pen testing"
+        },
+        {
+          "t": "Information gathering and detecting live systems"
+        },
+        {
+          "t": "Banner grabbing and enumeration"
+        },
+        {
+          "t": "Automated vulnerability assessment"
+        },
+        {
+          "t": "Hacking an OS and advanced exploitation techniques"
+        },
+        {
+          "t": "Evasion techniques and hacking with PowerShell"
+        },
+        {
+          "t": "Networks and sniffing"
+        },
+        {
+          "t": "Hacking web, mobile and IoT technologies"
+        },
+        {
+          "t": "Report writing basics"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Master the five key elements: information gathering, scanning, enumeration, exploitation and reporting"
+        },
+        {
+          "t": "Apply sound testing and reporting procedures for upper management"
+        },
+        {
+          "t": "Know the techniques malicious attackers use to acquire and destroy data"
+        },
+        {
+          "t": "Justify testing and optimize security controls to reduce business risk"
+        }
+      ]
+    },
+    "pt": {
+      "desc": "Certificação da Mile2 (C)PTE, Certified Penetration Testing Engineer) que avalia metodologias de testes de intrusão e de relatório. Combina habilidades técnicas com competências de negócio: justificar os testes e reduzir o risco por meio de controles de segurança.",
+      "awarded": "13 fev 2015",
+      "validity": "Vitalícia",
+      "format": "Exame online de 2 horas com 100 questões de múltipla escolha, realizado a partir da conta Mile2; exige-se um mínimo de 70%. O curso tem 13 módulos e 13 laboratórios práticos.",
+      "bullets": [
+        {
+          "t": "Logística técnica e de negócio do pentest"
+        },
+        {
+          "t": "Coleta de informações e detecção de sistemas ativos"
+        },
+        {
+          "t": "Banner grabbing e enumeração"
+        },
+        {
+          "t": "Avaliação automatizada de vulnerabilidades"
+        },
+        {
+          "t": "Hacking de sistemas operacionais e técnicas avançadas de exploração"
+        },
+        {
+          "t": "Técnicas de evasão e hacking com PowerShell"
+        },
+        {
+          "t": "Redes e sniffing"
+        },
+        {
+          "t": "Hacking de tecnologias web, móveis e IoT"
+        },
+        {
+          "t": "Fundamentos de redação de relatórios"
+        }
+      ],
+      "skills": [
+        {
+          "t": "Dominar os cinco elementos-chave: coleta de informações, varredura, enumeração, exploração e relatório"
+        },
+        {
+          "t": "Aplicar procedimentos sólidos de teste e relatório para a alta gestão"
+        },
+        {
+          "t": "Conhecer as técnicas que atacantes maliciosos usam para obter e destruir dados"
+        },
+        {
+          "t": "Justificar os testes e otimizar os controles de segurança para reduzir o risco de negócio"
+        }
+      ]
+    }
+  }
+};
+
+    const selectedCert = this.state.selectedCert;
+    const certModalOpen = selectedCert !== null && selectedCert !== undefined;
+    const modalCertRaw = certModalOpen ? certs[selectedCert] : null;
+    const ci = modalCertRaw ? certInfoAll[modalCertRaw.acr] : null;
+    const modalCert = (modalCertRaw && ci)
+      ? { acr: modalCertRaw.acr, name: modalCertRaw.name, icon: modalCertRaw.icon, issuer: ci.issuer, url: ci.url, certId: ci.id, idLabel: ci.idLabel, ...ci[lang], hasFormat: !!ci[lang].format, hasInfo: true, noInfo: false }
+      : { acr:'', name:'', icon:'', bullets: [], skills: [], hasFormat:false, hasInfo:false, noInfo:true };
+
+    const dim = '#4b5563', active = '#0d1117';
+    return {
+      accent,
+      bgColor,
+      bgSoft,
+      bgGlow,
+      bgGrid,
+      bgRing,
+      bgSweep,
+      bgPanel,
+      nameLetters,
+      termPieces,
+      t,
+      certs,
+      services,
+      contacts,
+      heroContact,
+      heroCerts,
+      modalOpen,
+      modalService,
+      modalPhases,
+      phaseCounter,
+      certModalOpen,
+      modalCert,
+      closeCertModal: () => this.setState({ selectedCert: null }),
+      closeModal: () => this.setState({ selected: null }),
+      stopProp: (e) => e.stopPropagation(),
+      onServiceMove: (e) => this.onServiceMove(e),
+      onServiceLeave: () => this.onServiceLeave(),
+      hoverOpacity,
+      spotlightBg,
+      mouseX: this.state.mouseX,
+      mouseY: this.state.mouseY,
+      trail,
+      matrixCols,
+      matrixColsWide,
+      setLangEs: () => this.setState({ lang: 'es' }),
+      setLangEn: () => this.setState({ lang: 'en' }),
+      setLangPt: () => this.setState({ lang: 'pt' }),
+      langColorEs: lang === 'es' ? '#06120d' : '#9ca3af',
+      langColorEn: lang === 'en' ? '#06120d' : '#9ca3af',
+      langColorPt: lang === 'pt' ? '#06120d' : '#9ca3af',
+      langBgEs: lang === 'es' ? accent : 'transparent',
+      langBgEn: lang === 'en' ? accent : 'transparent',
+      langBgPt: lang === 'pt' ? accent : 'transparent'
+    };
+  }
+}
+
+mountDC(Component, document.getElementById('tpl'), document.getElementById('root'), { accent: '#34d399' });
+</script>
+</body>
+</html>
